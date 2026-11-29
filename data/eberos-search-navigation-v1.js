@@ -79,7 +79,12 @@
     return queryWords.every(word=>fields.body.includes(word))?4:99;
   };
 
-  function revealAncestors(node,card){for(let parent=node;parent&&parent!==card.parentElement;parent=parent.parentElement)if(parent instanceof HTMLDetailsElement)parent.open=true;}
+  function revealAncestors(node,card){
+    for(let parent=node;parent&&parent!==card.parentElement;parent=parent.parentElement){
+      if(parent instanceof HTMLDetailsElement)parent.open=true;
+      if(parent.hidden&&parent.classList.contains('machtpfad-inhalt'))parent.parentElement.querySelector('.machtpfad-schalter')?.click();
+    }
+  }
   function targetNode(card,target){
     if(!card)return null;
     for(const [key,attribute]of [['effectId','data-effect-id'],['itemId','data-item-id'],['disadvantageId','data-disadvantage-id'],['advantageId','data-advantage-id']])if(target[key]){const found=card.querySelector(`[${attribute}="${CSS.escape(target[key])}"]`);if(found)return found;}
@@ -113,13 +118,19 @@
     if(!node)return;
     revealAncestors(node,cardNode);
     const focus=target.skillId?node.querySelector('input.skill-level'):node.matches('input,select,textarea,button,[tabindex]')?node:node.querySelector('input,select,textarea,button,[tabindex]');
-    if(target.skillId){const scroll=node.closest('.scroll');if(scroll)scroll.scrollLeft=0;}
+    const skillTable=target.skillId?node.closest('.scroll'):null;
+    if(skillTable)skillTable.scrollLeft=0;
     // A search is an explicit navigation. Recompute its destination as skipped
     // cards are laid out; a smooth scroll to the first estimate is inaccurate.
     let frame=0,stable=0,focused=false;
     const align=()=>{
       if(epoch!==navigationEpoch||!node.isConnected)return;
       revealAncestors(node,cardNode);
+      if(skillTable&&skillTable.scrollHeight>skillTable.clientHeight){
+        const row=node.getBoundingClientRect(),table=skillTable.getBoundingClientRect();
+        const shift=row.top-table.top-skillTable.clientTop-(skillTable.clientHeight-row.height)/2;
+        if(Math.abs(shift)>1)skillTable.scrollTop+=shift;
+      }
       const header=document.querySelector('.sticky-shell-v188'),headerBottom=header&&getComputedStyle(header).position==='sticky'?Math.max(0,header.getBoundingClientRect().bottom):0;
       const rect=node.getBoundingClientRect(),height=Math.min(rect.height,innerHeight-headerBottom-24),desired=headerBottom+Math.max(12,(innerHeight-headerBottom-height)/2),delta=rect.top-desired;
       if(Math.abs(delta)<=1)stable++;else{stable=0;window.scrollTo({left:scrollX,top:Math.max(0,scrollY+delta),behavior:'instant'});}
