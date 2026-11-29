@@ -58,6 +58,15 @@
     const retry=el('button',{type:'button',text:'Karte erneut laden'});
     image.hidden=true;retry.hidden=true;
     panel.append(status,image,retry,EberosWebmedien.link(entry.url,'Karte vergrößern'));
+    if(entry.recipe){
+      const plan=el('details',{'data-recipe-id':entry.recipe.id});
+      plan.append(el('summary',{text:'Spielrezept'}));
+      plan.append(el('p',{text:'1 × '+entry.recipe.components.join(' + 1 × ')}));
+      for(const variant of entry.recipe.variants){
+        plan.append(el('p',{text:variant.name+' · '+variant.lots}));
+      }
+      panel.append(plan);
+    }
     let ready=false,loading=false,timeoutId=0;
     const fail=()=>{
       if(!loading)return;
