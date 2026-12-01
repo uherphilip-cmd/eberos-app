@@ -39,6 +39,9 @@
     }
     for(const descriptor of descriptors) {
       const {owner}=descriptor;
+      if(window.EberosSpiel&&owner.type!=='possession'){
+        for(const e of EberosSpiel.searchEntries(owner))add(descriptor,e.name,'Erworben',{...cardTargetV177(owner,'fatePath'),playEntryId:e.id},owner.playPowerNotes?.[e.id]||'');
+      }
       if(owner.type!=='possession'&&typeof DEFENSE_HINT==='string') {
         add(descriptor,'Normale Abwehr','Regelhinweis',{...cardTargetV177(owner,'skills'),selector:'[data-normal-defense]'},DEFENSE_HINT);
       }
@@ -102,6 +105,7 @@
     if(target.view){const tab=[...document.querySelectorAll('#mainTabs button[data-view]')].find(tab=>tab.dataset.view===target.view&&!tab.hidden);tab?.click();return;}
     let descriptor=owners().find(entry=>entry.owner.id===target.ownerId&&(!target.characterId||entry.character.id===target.characterId));
     if(!descriptor)return;
+    if(window.EberosSpiel?.reveal(target,descriptor))return;
     if(ch().id!==descriptor.character.id){state.activeCharacterId=descriptor.character.id;cachedIndex=null;}
     const {owner}=descriptor,isCharacter=owner===descriptor.character;
     activeAuxId=isCharacter?null:owner.id;app.className=isCharacter?'app':'app aux';

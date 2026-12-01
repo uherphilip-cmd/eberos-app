@@ -518,7 +518,7 @@ function renderPowerSelectionV176(owner,school,slotIndex){
   select.onchange=()=>{
     const entry=POWER_BY_ID_V176.get(select.value);
     button.disabled=!entry;
-    preview.replaceChildren(entry?powerInfoContentV176(entry,owner):el('p',{class:'power-select-preview-v176',text:'Wähle einen Eintrag. Die vollständigen Regeln erscheinen hier vor dem Lernen.'}));
+    preview.replaceChildren(entry?(select.isConnected&&window.EberosSpiel?EberosSpiel.powerButton(owner,entry):powerInfoContentV176(entry,owner)):el('p',{class:'power-select-preview-v176',text:'Wähle einen Eintrag. Die vollständigen Regeln erscheinen hier vor dem Lernen.'}));
   };
   button.onclick=()=>{if(learnPowerV176(owner,school.skillId,select.value))persistPowerLibraryV176(owner,pathId)};
   return el('section',{class:'power-select-row-v176'},[el('label',{class:'field'},[el('span',{text:'Neue Kraft wählen'}),select]),button,preview]);

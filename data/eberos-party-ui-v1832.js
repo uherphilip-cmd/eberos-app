@@ -22,12 +22,10 @@
  function saveTravel(){save();if(dialog.open)render()}
  const previousRest=refillOwnerV179;
  refillOwnerV179=function(o,camp=false,options={}){
-  const group=state.travelV1.parties.find(p=>p.memberIds.includes(o.id));
-  if(camp&&group){open();message.textContent='Die gemeinsame Lagerrast unten abschließen. Sie versorgt die tatsächliche Reisegruppe für diesen Spieltag.';return false}
   const bonus=structuredClone(o.campBonusV1),currents=Object.fromEntries(COUNTERS.map(([id])=>[id,o.counters[id]?.current]));
-  api.expire(o,personalLimit);const done=previousRest(o,camp,options);
+  api.expire(o,personalLimit);const done=previousRest(o,camp,{...options,persist:false,render:false,notify:false});
   if(!done){if(bonus)o.campBonusV1=bonus;for(const [id,value]of Object.entries(currents))if(o.counters[id])o.counters[id].current=value;return false}
-  o.completedRestCountV1=(o.completedRestCountV1||0)+1;api.awardGathering(state.travelV1,o);if(options.persist!==false)saveOwnerV173(o,false);return true;
+  o.counters.GL.current=currents.GL;o.completedRestCountV1=(o.completedRestCountV1||0)+1;api.awardGathering(state.travelV1,o);if(options.persist!==false)saveOwnerV173(o,options.render!==false);if(options.notify!==false)showToastV179((camp?EberosRast.names.normal:EberosRast.names.supplied)+' abgeschlossen.');return true;
  };
  Object.defineProperty(refillOwnerV179,'busy',{configurable:true,get:()=>previousRest.busy,set:v=>{previousRest.busy=v}});
  globalThis.Eberos.refillOwner=refillOwnerV179;
@@ -115,7 +113,15 @@ function renderMercenaryCatalog(section, catalog, travel, party) {
   const transportCapacity=(p.transport||[]).reduce((a,t)=>a+(t.capacityKg==null?0:+t.capacityKg),0);
   top.append(node('p',`${n.people} Personen · ${n.animals} Tiere · Bedarf/Tag: ${n.rations} Rationen, ${n.unknownFodder?'Futter offen':n.fodder+' Futtereinheiten'}.\nVorrat: ${n.rations?Math.floor(p.stock.rations/n.rations):'–'} Tage Nahrung; ${n.fodder?Math.floor(p.stock.fodder/n.fodder):'–'} Tage Futter. Heute noch offen: ${n.rationsDue} Rationen / ${n.fodderDue} Futtereinheiten.`));
   top.append(node('p',`Bekannte Last: ${Math.round(totalWeight*100)/100} kg · persönliche Tragkraft gesamt ${loads.reduce((a,l)=>a+(l.capacity||0),0)} kg · Transport ${transportCapacity} kg bestätigt. ${unknownLoads} ungewogene Gegenstände; Futtergewicht und offene Fahrzeuglasten kommen hinzu. Sold enthält keine Verpflegung.`));
-  top.append(action('Heutige Tagesversorgung buchen',()=>{const r=api.settle(travel,p,owners);saveTravel();message.textContent=`Heute gebucht: ${r.rations} Rationen, ${r.fodder} Futtereinheiten.`}),action('Gemeinsame Lagerrast abschließen',camp),action('Normal gemeinsam rasten',()=>{for(const o of groupMembers)api.normalRest(o,{travel,regenerate:o=>regenerate(o,false),limit:personalLimit});saveTravel();renderAll();message.textContent='Normale Rast abgeschlossen. Rohstoffleistungen sind berücksichtigt; Lagerboni sind beendet.'}));
+  top.append(action('Heutige Tagesversorgung buchen',()=>{const r=api.settle(travel,p,owners);saveTravel();message.textContent=`Heute gebucht: ${r.rations} Rationen, ${r.fodder} Futtereinheiten.`})); 
+  top.append(EberosRast.controls({available:id=>groupMembers.length>0&&(id!=='short'||groupMembers.some(EberosRast.eligible)),perform:id=>{
+    try{
+      if(id==='normal'){camp();return}
+      if(id==='short'){const participants=groupMembers.filter(EberosRast.eligible);for(const member of participants)EberosRast.shortRest(member);message.textContent='Kurze Rast für '+participants.length+' Figuren abgeschlossen.'}
+      else {for(const member of groupMembers)api.normalRest(member,{travel,regenerate:o=>regenerate(o,false),limit:personalLimit});message.textContent='Versorgte Lange Rast abgeschlossen. Die Versorgung wurde gestellt.'}
+      saveTravel();renderAll();
+    }catch(error){message.textContent=error.message}
+  }}));
   const sold=groupMembers.reduce((sum,o)=>sum+(o.extensions?.zwischenfurtNpcV1?.monthlySold?.totalCopper||0),0)+(p.animals||[]).filter(a=>a.hiredHorse).length*600;top.append(node('p',`Monatssold der eingetragenen Söldner einschließlich Mietpferden: ${Math.floor(sold/10000)} G, ${Math.floor(sold/100)%100} S. Verpflegung kommt hinzu.`));
   top.append(node('p','Lagerboni: Arbeitsregel. Nur gekaufte Hauptfertigkeit ab Stufe 10; alle anwesenden Gruppenmitglieder nehmen teil. Gleiche Quelle/Zielart gibt höchstens +1. Der nächste normale Rastabschluss und die nächste Lagerrast beenden alte Boni vor der Regeneration.'));
   const classes=node('div');classes.className='travel-row';for(const [cl,choices]of Object.entries(api.TRAINING)){const names={warrior:'Krieger',ranger:'Waldläufer',thief:'Dieb',mage:'Magier'},s=select(names[cl]+' · gemeinsame Wahl',choices.map(x=>[x,x+' +1']),v=>{p.trainingChoices[cl]=v;saveTravel()});s.e.value=p.trainingChoices[cl]||choices[0];classes.append(s.wrap)}top.append(classes);

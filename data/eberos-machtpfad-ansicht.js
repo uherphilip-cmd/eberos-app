@@ -50,6 +50,7 @@
     const key = 'eberos.synergiepfad.' + owner.id + '.' + path.id;
     let previous = pathIsOpen(key, details.open);
     details.open = previous;
+    details.querySelector('summary').addEventListener('click',()=>rememberPath(key,!details.open));
     details.addEventListener('toggle', () => {
       if (!details.isConnected || details.open === previous) return;
       previous = details.open;

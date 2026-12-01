@@ -1,56 +1,65 @@
 {
-  "version": "1.8.45",
-  "base": "1.8.44",
+  "version": "1.8.47",
+  "base": "1.8.46",
   "ancestor": "1.8.25-runtime-konsolidiert-r2",
-  "rules": 21,
+  "rules": 22,
   "bundles": [
     {
-      "url": "./data/eberos-bootstrap-v1.8.45.js?v=1.8.45-machtpfade-1",
+      "url": "./data/eberos-bootstrap-v1.8.47.js?v=1.8.47-rast-glueck-1",
       "sha256": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5"
     },
     {
-      "url": "./data/eberos-runtime-v1.8.45.js?v=1.8.45-machtpfade-1",
-      "sha256": "d97384717ab6f721ac44c31c9acb425512491c7bfa582233eaed84ca66e4cc48"
+      "url": "./data/eberos-runtime-v1.8.47.js?v=1.8.47-rast-glueck-1",
+      "sha256": "3794f3f3ec078d5ede59e4d6544fa66515b8a3b8b1157f0332b95c38a40d58a4"
     }
   ],
   "sourceSha256": {
-    "release-sources.json": "c3aa6c889d9673fb03d089c9b26b314be9db4c92fafaf627a786da8e5eb1eac0",
-    "data/eberos-search-navigation-v1.js": "c2362aecf3775a06d4090b2b09a3c7ef05c16ce5801e3e1e93634272ee50b2ff",
-    "data/eberos-bootstrap-v1.8.44.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
-    "data/eberos-runtime-v1.8.44.js": "b6508df79ea267c7bcf03ef65f9c9d52bf266f7cf5e40e5a67e644501f208dd1",
-    "index.html": "b7071df2f503e15a40320ffab63652c01acd8a65b85fb40737e85acb4ba04802",
-    "eberos-charakter-builder.html": "b7071df2f503e15a40320ffab63652c01acd8a65b85fb40737e85acb4ba04802",
-    "manifest.webmanifest": "fad50677a2df591436e2df1c0fe711694d828b1658102b164b198378a6f0807a",
-    "service-worker.js": "31f30cc3d17a34669ba52df22a25b7be23f5ffb6efdc34c4f240932e286d2e08",
-    "Start-Eberos-PWA.ps1": "fd27acd9a14cb4fe6c2bb5d9095a6242397588ebcba7d97c621a0a03bc7d1291",
-    "eberos-local-server.cjs": "b82bbbb47b1f1397b0141e4626d72c1a0b305647d5867769739541fa150b34b0",
-    "data/eberos-startup-v1.8.27.js": "73201be8a36df8a57cae42e61e6650cd47ecf2153bf4b3006df7b5129d537060",
-    "data/eberos-v1.8.27.js": "207569d70bf1a3a2b730089326add56150302270ec39b8971dd1c90e2a475005"
-  },
-  "buildInputs": {
-    "scripts/build-v1845-machtpfade.mjs": "f5998005552875dac21e636966ad141d1d332684273319b02423a0a0128b73c8",
-    "scripts/test-machtpfad-ansicht.mjs": "9b3866a57f0b4ba21c5f403c481cc2aa7089e9bd5883ebfb7896ae61f419e188",
-    "scripts/test-search-navigation-browser.mjs": "37d64269da595f24a798487e3c3ea43e132a3154304074ce664365c763ffb50f",
-    "scripts/eberos-search-navigation-v1.js": "bdcdc97729ebf42fd49032f778f34e80670e75dc9ee47f7cf88cb8e94c9b4527",
-    "scripts/eberos-machtpfad-ansicht.js": "cfef324f0b84274201125bbb7f8dcf12e1fa0b36d8c5de915e9e49e78b846f6b"
+    "release-sources.json": "ec358a012fcdfb8c36de4d2f047ae84a55312cc6a172904ae3903b2606cc394f",
+    "data/eberos-v1.7.9.js": "d2e2817eabda44adfc9dcfa1e68ce4ec27e7fb387a27be16fa70bbcf2777c3e3",
+    "data/eberos-v1.7.10.js": "6dd86de952cf64faec029c22797c930cd43a0d52f3ed06852a3a12979673bc3f",
+    "data/eberos-spiel-charakter.js": "94c162e5ffdd776b0577e7cdcef93efad0b21f867a204c1d88c1e9bd9f201186",
+    "data/eberos-party-support-v1.js": "5bfdcc29def3b2398fda079da99292cff243575fab15d535110437f4a4b211a8",
+    "data/eberos-party-ui-v1832.js": "c46c9d24041edd3b47354eb2f094191b8d1d404f19a5101999895867d1e65aed",
+    "data/eberos-bootstrap-v1.8.46.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
+    "data/eberos-runtime-v1.8.46.js": "a4ca5a5acfe908f7b88a2fe4907b04cfd4fcee89ab3ac71c72646fd4470455cc",
+    "index.html": "bd26bcc5b1e7435f705159f8323cfb60c838d5e99a6c0eb4753869f434ed72ad",
+    "eberos-charakter-builder.html": "bd26bcc5b1e7435f705159f8323cfb60c838d5e99a6c0eb4753869f434ed72ad",
+    "manifest.webmanifest": "c933e332acf48a5636671b79d8504453740192b566d17b98ffe60eec247c96f7",
+    "service-worker.js": "f754d0ef1b30de86cc2b98ab99da2853b1593dbe039b1dc79de15743dc510494",
+    "Start-Eberos-PWA.ps1": "8d2fc39e21cef3f8fdfe5389281e2926e590971e75782057a598d1eeff0d3bc3",
+    "eberos-local-server.cjs": "0da57f0eefee5e038395a5751691309441dcd3cd919b3c310d39e8a852f03a43",
+    "data/eberos-startup-v1.8.27.js": "62cb1ee6ee2bf5036f4d134f123bc5d3cd8c0f11e6613e4898941801e236e193",
+    "data/eberos-v1.8.27.js": "6865f217b51b4d5963303382fe1f38a6caa2853960c5dc535cd5d6b7de0d107e"
   },
   "generatedSha256": {
-    "data/eberos-search-navigation-v1.js": "bdcdc97729ebf42fd49032f778f34e80670e75dc9ee47f7cf88cb8e94c9b4527",
-    "data/eberos-machtpfad-ansicht.js": "cfef324f0b84274201125bbb7f8dcf12e1fa0b36d8c5de915e9e49e78b846f6b",
-    "data/eberos-bootstrap-v1.8.45.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
-    "data/eberos-runtime-v1.8.45.js": "d97384717ab6f721ac44c31c9acb425512491c7bfa582233eaed84ca66e4cc48",
-    "index.html": "01d3b47cdbdef2b0f735f61f02d813eab90bad6c4ba131b48d6f23fa95165753",
-    "eberos-charakter-builder.html": "01d3b47cdbdef2b0f735f61f02d813eab90bad6c4ba131b48d6f23fa95165753",
-    "manifest.webmanifest": "e80d2a3cfb6936cc1aee5a1b835afcbe5898d24705371e2c6ce8cc825b58a5bd",
-    "service-worker.js": "ab2c01d875c35d9ef2b7027217e9dff03a43105aa152a8bcf2e8a3044018025d",
-    "Start-Eberos-PWA.ps1": "1009e26b5cb926f9f34d0f5f88bbd9958e8ee0d1d72073683271ea1c716327c7",
-    "eberos-local-server.cjs": "0fd065adb8ee5ce568a1c5f2c10577bb66c2e15d758ed3423b828e4f1a1e60cd",
-    "data/eberos-startup-v1.8.27.js": "f76b7b428c1e6511f28094713af4eee4da179600fee4c86b7daf2e28a48b99e3",
-    "data/eberos-v1.8.27.js": "a8d2a24fa4579a37ac55a9593d71b7d458f24c9b869f7f567aa771cb9a3daa03"
+    "data/eberos-rast.js": "367fe7204af695451f1fbf5c4964d5cda434b9b027724c33e2f1adb6e6f69db0",
+    "assets/symbole/counter-luck-eberos-v2.png": "db76d8e617a8e809438297fc58269999c37e46b6ebef8df50fa4bc8c7006186e",
+    "data/eberos-v1.7.9.js": "6744c196e7b6e23a47fe04661d9ad0a89a33ab96f947911fdef210817e6cce87",
+    "data/eberos-v1.7.10.js": "c96498aa1f5964ec1e7f414d9d460a645e3336fada1f33a07c525017c9b5259e",
+    "data/eberos-spiel-charakter.js": "899f6f6b2221aed8c57f7f461697fa8a84ff615b0392ce17aa079cfb6aa7515b",
+    "data/eberos-party-support-v1.js": "358bec4bb49e0280c2663d642d64e40bd655a572a78e59ac82bcbf929d77de18",
+    "data/eberos-party-ui-v1832.js": "6bf76e6ce96d28203f66a3d9b79498ba422dbb36b837b4eb1fe55722e0bb2212",
+    "data/eberos-bootstrap-v1.8.47.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
+    "data/eberos-runtime-v1.8.47.js": "3794f3f3ec078d5ede59e4d6544fa66515b8a3b8b1157f0332b95c38a40d58a4",
+    "index.html": "90e4757ea0ca6414853e8c87f5e35aecbceb4b0b498965e6b433ab7787237d45",
+    "eberos-charakter-builder.html": "90e4757ea0ca6414853e8c87f5e35aecbceb4b0b498965e6b433ab7787237d45",
+    "manifest.webmanifest": "aaadde12c812d4a544c8bc72655640ab74e2a9ee8152f8b2040ad1a8e52baffd",
+    "service-worker.js": "ffe7104a6dc3304b203391a5b38b26ca2990b8904ef3ac44783f90383ca8150a",
+    "Start-Eberos-PWA.ps1": "7a63bd00add528f7fcfbec27136fc85f9310289cfc1675cc09bd588a088f164d",
+    "eberos-local-server.cjs": "0870e1b0562929e9602886610e27dba284f8d3b4e5453864771451619264f68f",
+    "data/eberos-startup-v1.8.27.js": "f9135019edb3e0b6449045d1e1c6ce9da1a9c0c617fef9298c9235e39c975458",
+    "data/eberos-v1.8.27.js": "618357a38ee5fc64c2518de57e1e0c751c9f3515025c404257ba6f8f585c7a12"
+  },
+  "buildInputs": {
+    "scripts/build-v1847-rast.mjs": "60d9224bfd5a295bebc7a2c0255cb3cf523174e21257c4a5d74d9ed7f8fa9728",
+    "scripts/test-rast-browser.mjs": "9d7ee63f64fa6b69365aeed716a1c16cdba669f387e4e50ef7c00388bf090f3e",
+    "regelarchiv/quellen/Autorenbeschluss-Rast-und-Glueck-2026-12-01.md": "c8fe4ab2df468bc82af87730561be4fd493a53ff5b378219cce3202a53f6e4ae",
+    "scripts/eberos-rast.js": "367fe7204af695451f1fbf5c4964d5cda434b9b027724c33e2f1adb6e6f69db0",
+    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-luck-eberos-v2.png": "86c1e58e663f3fd732c9337b0b8f26df2c0851a75add6b25a144afc2a2f1a4e5"
   },
   "removedFiles": [
-    "data/eberos-bootstrap-v1.8.44.js",
-    "data/eberos-runtime-v1.8.44.js"
+    "data/eberos-bootstrap-v1.8.46.js",
+    "data/eberos-runtime-v1.8.46.js"
   ],
   "requiredTests": [
     "test-npc-card-typography",
@@ -72,6 +81,8 @@
     "test-webmedien",
     "test-katalogupdate",
     "test-fernwaffen-kombinationen",
-    "test-machtpfad-ansicht"
+    "test-kraftdetails-browser",
+    "test-spiel-charakter",
+    "test-rast-browser"
   ]
 }

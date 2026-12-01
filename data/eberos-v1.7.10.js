@@ -190,7 +190,7 @@ function advanceEffectsV1710(owner,eventKey,options={}){
 }
 advanceEffectsV177=advanceEffectsV1710;
 
-function counterRegenResultV1710(owner,id,before){const maximum=Math.max(0,+owner.counters?.[id]?.max||0),base=Math.max(0,maximum-before),entries=activeEffectModulesV177(owner,'counter-regen').filter(({module})=>module.target===id||module.target==='*'),gain=Math.max(0,Math.min(base,applyNumericModulesV177(base,entries)));return Math.max(before,Math.min(maximum,before+gain))}
+function counterRegenResultV1710(owner,id,before){if(id==="GL")return before;const maximum=Math.max(0,+owner.counters?.[id]?.max||0),base=Math.max(0,maximum-before),entries=activeEffectModulesV177(owner,'counter-regen').filter(({module})=>module.target===id||module.target==='*'),gain=Math.max(0,Math.min(base,applyNumericModulesV177(base,entries)));return Math.max(before,Math.min(maximum,before+gain))}
 function refillOwnerV1710(owner,camp=false,options={}){
   if(!owner||refillOwnerV1710.busy)return false;ensureOwnerV1710(owner);const rations=owner.rationTracker||(owner.rationTracker={max:0,current:0,note:''});if(camp&&Math.max(0,+rations.current||0)<1){if(options.notify!==false)showToastV179('Keine Ration vorhanden – die Lagerrast wurde nicht ausgeführt.');return false}
   const initial={};for(const[id]of COUNTERS)initial[id]=counterRegenResultV1710(owner,id,Math.max(0,+owner.counters[id].current||0));const eventKey=camp?'camp-rest':'rest',plan=planEffectAdvanceV1710(owner,eventKey,{initialValues:initial});if(plan.changes.length&&options.confirm!==false&&!confirm(effectPreviewV1710(plan)+'\n\nRast und Effektänderungen anwenden?'))return false;
@@ -198,7 +198,7 @@ function refillOwnerV1710(owner,camp=false,options={}){
 }
 refillOwnerV179=refillOwnerV1710;
 const renderCountersBeforeV1710=renderCountersR8;
-renderCountersR8=function(owner){const box=renderCountersBeforeV1710(owner),text=box.querySelector('.rest-actions-v179 p');if(text)text.textContent='Normale Rast verbraucht keine Ration. Die Lagerrast verbraucht eine Ration. Aktive Effekte können Regeneration und Rast-Auslösungen verändern.';return box};renderCountersR5=renderCountersR8;
+renderCountersR8=renderCountersBeforeV1710;renderCountersR5=renderCountersR8;
 
 function lockedFunctionsV1710(owner){const result=new Map();for(const{effect,module}of activeEffectModulesV177(owner,'flag'))if(module.operation==='block'||module.operation==='set'&&+module.value===0){if(!result.has(module.target))result.set(module.target,[]);result.get(module.target).push(effect.name)}return result}
 function functionLockedV1710(owner,id){return lockedFunctionsV1710(owner).has(id)}

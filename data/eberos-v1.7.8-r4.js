@@ -103,7 +103,7 @@ function renderSynergyPowerChoiceV178R4(owner,draft,counter,redraw){
   select.value=current;select.onchange=event=>{draft.linkedPowerIds=draft.linkedPowerIds||{};if(event.target.value)draft.linkedPowerIds[counter]=event.target.value;else delete draft.linkedPowerIds[counter];redraw()};
   box.append(el('label',{class:'field'},[el('span',{text:`${role} · ${FATE_PATHS[counter].label}`}),select]));
   if(!available.length&&!current)box.append(el('p',{class:'notice synergy-power-status-v178r4',text:'Für diesen Pfad wurde noch keine passende Kraft gelernt. Lerne zuerst eine Kraft im Abschnitt „Gelernte Kräfte“.'}));
-  else if(current){box.append(el('p',{class:`${status.ok?'notice ok':'notice error'} synergy-power-status-v178r4`,text:status.message}));if(status.entry)box.append(powerInfoContentV176(status.entry,owner))}
+  else if(current){box.append(el('p',{class:`${status.ok?'notice ok':'notice error'} synergy-power-status-v178r4`,text:status.message}));if(status.entry)box.append(window.EberosSpiel?EberosSpiel.powerButton(owner,status.entry):powerInfoContentV176(status.entry,owner))}
   return box;
 }
 

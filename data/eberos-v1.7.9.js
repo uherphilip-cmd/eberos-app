@@ -123,9 +123,7 @@ function refillOwnerV179(owner,camp=false){
 
 const renderCountersBeforeV179=renderCountersR8;
 renderCountersR8=function(owner){
-  const box=renderCountersBeforeV179(owner),actions=el('section',{class:'rest-actions-v179','aria-label':'Rastaktionen'}),normal=el('button',{type:'button',text:'Rast – Counter auffüllen','aria-label':'Rast: alle Counter auffüllen'}),camp=el('button',{type:'button',class:'rest-camp-v179',text:'Rast: Lager – 1 Ration verbrauchen','aria-label':'Lagerrast: eine Ration verbrauchen und alle Counter auffüllen'}),rations=Math.max(0,+owner.rationTracker?.current||0);
-  normal.onclick=()=>refillOwnerV179(owner,false);camp.onclick=()=>refillOwnerV179(owner,true);camp.disabled=rations<1;camp.title=rations<1?'Keine Ration vorhanden':`${rations} Ration${rations===1?'':'en'} vorhanden`;
-  actions.append(normal,camp,el('p',{text:`Normale Rast verbraucht keine Ration. Lagerrast: ${rations} Ration${rations===1?'':'en'} verfügbar. Beide Rastarten setzen den Fünf-Runden-Zähler zurück.`}));box.prepend(actions);return box;
+  const box=renderCountersBeforeV179(owner),actions=el('section',{class:'rest-actions-v179','aria-label':'Rastaktionen'});actions.append(EberosRast.forOwner(owner),EberosRast.luckButton(owner));box.prepend(actions);return box;
 };
 renderCountersR5=renderCountersR8;
 

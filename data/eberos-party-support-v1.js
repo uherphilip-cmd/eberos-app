@@ -16,8 +16,8 @@
   const unpaidAnimals=animals.filter(a=>!s.consumption[`${s.day}:animal:${a.ownerId||a.id}`]);
   return{people:people.length,animals:animals.length,rations:people.length,fodder:animals.reduce((n,a)=>n+integer(a.fodderPerDay),0),unpaid,unpaidAnimals,rationsDue:unpaid.length,fodderDue:unpaidAnimals.reduce((n,a)=>n+integer(a.fodderPerDay),0),unknownFodder:animals.filter(a=>a.fodderPerDay==null).length,missingMembers:p.memberIds.filter(id=>!owners.some(o=>o.id===id))};
  }
- function settle(s,p,owners){
-  const n=needs(s,p,owners),stock=p.stock;
+ function settle(s,p,owners,perRest=false){
+  const n=needs(s,p,owners),stock=p.stock;if(perRest)n.rationsDue=n.people;
   for(const t of p.transport||[])if(t.kind==='ox-cart'&&(t.animalCount==null||integer(t.animalCount,1)!==t.animalCount||(p.animals||[]).filter(a=>a.draftForId===t.id).length<t.animalCount))throw new Error('Zugtierzahl und Zuordnung zum Ochsenkarren sind noch offen.');
   if(n.missingMembers.length)throw new Error('Ein Gruppenmitglied ist nicht verfügbar. Besetzung prüfen.');
   if(n.unknownFodder)throw new Error('Futterbedarf der Tiere ist noch offen.');
@@ -58,13 +58,13 @@
  }
  function camp(s,p,owners,{regenerate=o=>{for(const k of COUNTERS)if(o.counters?.[k])o.counters[k].current=baseLimit(o,k)},limit=baseLimit}={}){
   // Supply validation is atomic and precedes every mutation of effects/counters.
-  const consumption=settle(s,p,owners),plan=buffPlan(p,owners),serial=++s.campSerial;
-  for(const o of plan.targets){expire(o,limit);regenerate(o);o.completedRestCountV1=(o.completedRestCountV1||0)+1;awardGathering(s,o);o.campBonusV1={day:s.day,partyId:p.id,serial,attributes:{...plan.attrs},counterMax:{...plan.counterMax},sources:plan.sources};
-   for(const k of Object.keys(plan.counterMax)){const g=`${s.day}:${key(o)}:${k}`;if(!s.grants[g]){const old=integer(o.counters[k].current);o.counters[k].current=Math.min(limit(o,k)+1,25,old+1);s.grants[g]=serial}}
+  const consumption=settle(s,p,owners,true),plan=buffPlan(p,owners),serial=++s.campSerial;
+  for(const o of plan.targets){const luck=o.counters?.GL?.current;expire(o,limit);regenerate(o);if(luck!==undefined)o.counters.GL.current=luck;o.completedRestCountV1=(o.completedRestCountV1||0)+1;awardGathering(s,o);o.campBonusV1={day:s.day,partyId:p.id,serial,attributes:{...plan.attrs},counterMax:{...plan.counterMax},sources:plan.sources};
+   for(const k of Object.keys(plan.counterMax)){if(k==="GL")continue;const g=`${s.day}:${key(o)}:${k}`;if(!s.grants[g]){const old=integer(o.counters[k].current);o.counters[k].current=Math.min(limit(o,k)+1,25,old+1);s.grants[g]=serial}}
   }
   return{consumption,recipients:plan.targets.length,sources:plan.sources};
  }
- function normalRest(o,{regenerate=o=>{for(const k of COUNTERS)if(o.counters?.[k])o.counters[k].current=baseLimit(o,k)},limit=baseLimit,travel=null}={}){expire(o,limit);regenerate(o);o.completedRestCountV1=(o.completedRestCountV1||0)+1;if(travel)awardGathering(travel,o)}
+ function normalRest(o,{regenerate=o=>{for(const k of COUNTERS)if(o.counters?.[k])o.counters[k].current=baseLimit(o,k)},limit=baseLimit,travel=null}={}){const luck=o.counters?.GL?.current;expire(o,limit);regenerate(o);if(luck!==undefined)o.counters.GL.current=luck;o.completedRestCountV1=(o.completedRestCountV1||0)+1;if(travel)awardGathering(travel,o)}
  function transferRations(p,o,amount){amount=integer(amount,1);if(integer(o.rationTracker?.current)<amount)throw new Error('Nicht genügend persönliche Rationen.');o.rationTracker.current-=amount;p.stock.rations+=amount}
  function gather(s,p,o,{region,code,ordinary,claim}){
   const sup=o.campSupportV1;if(!p.memberIds.includes(o.id)||sup?.kind!=='gather')throw new Error('Kein Sammler dieser Reisegruppe.');
