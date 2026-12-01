@@ -283,6 +283,14 @@
   const oldCard=renderCard;renderCard=function(card,owner=ch()){const node=oldCard(card,owner);
     if(owner.type==='npc'){
       const title=node.querySelector('h2');if(title&&card.title===CARD_TYPES[card.type])title.textContent=card.type==='notes'?'Notizen zu '+(owner.name||'NPC'):card.type==='auxProfile'?'NPC-Profil · '+(owner.name||'NPC'):title.textContent;
+      if(card.type==='auxProfile'){
+        const recordId=owner.extensions?.zwischenfurtNpcV1?.recordId;
+        if(recordId){
+          const record=globalThis.EBEROS_ZWISCHENFURT_NPC_SET_V1?.records?.find(row=>row.id===recordId);
+          const badge=mercenaryProfessionBadge(record);
+          if(badge)node.querySelector('.card-body')?.prepend(badge);
+        }
+      }
       if(card.type==='auxProfile')for(const label of node.querySelectorAll('label.field > span:first-child')){
         if(label.textContent==='Name'){label.parentNode.querySelector('input')?.addEventListener('change',()=>{renderAuxTabs();if(title&&card.title===CARD_TYPES.auxProfile)title.textContent='NPC-Profil · '+owner.name})}
         if(label.textContent.startsWith('Eigenstufe / Rang'))label.textContent='Persönlicher Rang · kostenfrei';

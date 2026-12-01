@@ -88,7 +88,10 @@ function renderMercenaryCatalog(section, catalog, travel, party) {
     card.href = r.art.cardFront;
     card.target = '_blank';
     card.rel = 'noopener';
-    profile.append(portrait, node('p', r.legacyType + ' · ' + label(r)), card);
+    const badge=mercenaryProfessionBadge(r);
+    profile.append(portrait, node('p', r.legacyType + ' · ' + label(r)));
+    if(badge)profile.append(badge, document.createTextNode(' · '));
+    profile.append(card);
   }
   function findRecords() {
     const normalize = value => value.toLocaleLowerCase('de').replace(/[-\s]/g, '');

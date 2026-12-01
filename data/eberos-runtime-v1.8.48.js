@@ -22196,7 +22196,7 @@ Object.assign(window.Eberos,{version:V1725_VERSION,revision:V1725_REVISION,schem
 
 /* Eberos v1.8.27 · layout-sichere Kartenbilder in Builder und Kampagnenmodul */
 (function installV181Foundation(){
-  const VERSION='1.8.47',REVISION='rast-glueck-1',SCHEMA=46,RULES=22,BACKEND_APP_VERSION='1.8.0',BACKEND_SCHEMA=30,core=window.EberosOpenPlayCore;
+  const VERSION='1.8.48',REVISION='soeldnerzeichen-1',SCHEMA=46,RULES=22,BACKEND_APP_VERSION='1.8.0',BACKEND_SCHEMA=30,core=window.EberosOpenPlayCore;
   if(!core)throw new Error('Open-Play-Kern v1.8.0 fehlt.');
   if(typeof LOCAL_DRAFT_REPOSITORY==='undefined')throw new Error('LocalDraftRepository ist nicht mit dem Builder verbunden.');
   const commandService=new core.DraftCommandService({repository:LOCAL_DRAFT_REPOSITORY,appVersion:VERSION,schemaVersion:SCHEMA});
@@ -24062,6 +24062,17 @@ window.EBEROS_ZWISCHENFURT_NPC_SET_V1={"format":"eberos-npc-set-catalog","format
  root.EberosTravelParty={create,ensure,party,members,assign,needs,settle,counterLimit,expire,eligible,buffPlan,camp,normalRest,transferRations,normalizeGatherer,gatherBalance,awardGathering,gather,cook,barricades,ATTRS,COUNTERS,TRAINING,key};
 })(globalThis);
 ;
+/* data/eberos-soeldnerzeichen.js */
+// The catalog owns role assignments, even for an imported and renamed NPC.
+function mercenaryProfessionBadge(record) {
+  const categories=globalThis.EBEROS_ZWISCHENFURT_NPC_SET_V1?.professionCategories;
+  if(!record || !categories)return null;
+  const entry=Object.entries(categories).find(([,category])=>category.roles.includes(record.roleKey));
+  if(!entry)return null;
+  const [key,category]=entry;
+  return el('span',{class:'mercenary-profession', 'data-profession':key, text:category.label});
+}
+;
 /* data/eberos-party-ui-v1832.js */
 /* Additive local Reisegruppe/Lager workspace. Existing figures are never overwritten. */
 (function(){
@@ -24153,7 +24164,10 @@ function renderMercenaryCatalog(section, catalog, travel, party) {
     card.href = r.art.cardFront;
     card.target = '_blank';
     card.rel = 'noopener';
-    profile.append(portrait, node('p', r.legacyType + ' · ' + label(r)), card);
+    const badge=mercenaryProfessionBadge(r);
+    profile.append(portrait, node('p', r.legacyType + ' · ' + label(r)));
+    if(badge)profile.append(badge, document.createTextNode(' · '));
+    profile.append(card);
   }
   function findRecords() {
     const normalize = value => value.toLocaleLowerCase('de').replace(/[-\s]/g, '');
@@ -24745,6 +24759,14 @@ window.EBEROS_RUSSKLINGEN_NPC_SET_V1={"format":"eberos-npc-set-catalog","formatV
   const oldCard=renderCard;renderCard=function(card,owner=ch()){const node=oldCard(card,owner);
     if(owner.type==='npc'){
       const title=node.querySelector('h2');if(title&&card.title===CARD_TYPES[card.type])title.textContent=card.type==='notes'?'Notizen zu '+(owner.name||'NPC'):card.type==='auxProfile'?'NPC-Profil · '+(owner.name||'NPC'):title.textContent;
+      if(card.type==='auxProfile'){
+        const recordId=owner.extensions?.zwischenfurtNpcV1?.recordId;
+        if(recordId){
+          const record=globalThis.EBEROS_ZWISCHENFURT_NPC_SET_V1?.records?.find(row=>row.id===recordId);
+          const badge=mercenaryProfessionBadge(record);
+          if(badge)node.querySelector('.card-body')?.prepend(badge);
+        }
+      }
       if(card.type==='auxProfile')for(const label of node.querySelectorAll('label.field > span:first-child')){
         if(label.textContent==='Name'){label.parentNode.querySelector('input')?.addEventListener('change',()=>{renderAuxTabs();if(title&&card.title===CARD_TYPES.auxProfile)title.textContent='NPC-Profil · '+owner.name})}
         if(label.textContent.startsWith('Eigenstufe / Rang'))label.textContent='Persönlicher Rang · kostenfrei';
@@ -24864,7 +24886,7 @@ window.EBEROS_RUSSKLINGEN_NPC_SET_V1={"format":"eberos-npc-set-catalog","formatV
 
 /* Eberos v1.8.27: ein einziger sichtbarer Abschluss nach allen Fachmodulen. */
 (()=>{
-  const VERSION='1.8.47',REVISION='rast-glueck-1';
+  const VERSION='1.8.48',REVISION='soeldnerzeichen-1';
   const badge=document.querySelector('.brand small');if(badge)badge.textContent='v'+VERSION;
   Object.assign(window.Eberos,{version:VERSION,revision:REVISION});
   window.Eberos.runtimeDistribution=Object.freeze({"revision":"zusatzdeck-1","bootstrapSources":3,"runtimeSources":54,"startupScriptRequests":2});
