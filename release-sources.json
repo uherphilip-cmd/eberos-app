@@ -1,41 +1,21 @@
 {
-  "version": "1.8.48",
-  "base": "1.8.47",
+  "version": "1.8.49",
+  "base": "1.8.48",
   "ancestor": "1.8.25-runtime-konsolidiert-r2",
   "rules": 22,
   "bundles": [
     {
-      "url": "./data/eberos-bootstrap-v1.8.48.js?v=1.8.48-soeldnerzeichen-1",
+      "url": "./data/eberos-bootstrap-v1.8.49.js?v=1.8.49-symbolgroessen-1",
       "sha256": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5"
     },
     {
-      "url": "./data/eberos-runtime-v1.8.48.js?v=1.8.48-soeldnerzeichen-1",
-      "sha256": "35ef2df5f9f02dabe7fa6affd6b8461f9525b3fa4746d073f24359e8c633e7a3"
+      "url": "./data/eberos-runtime-v1.8.49.js?v=1.8.49-symbolgroessen-1",
+      "sha256": "acaf8bffd255eef94438492fcdc08a42f190f7693facfe017ea69d7c21dff69e"
     }
   ],
   "sourceSha256": {
-    "release-sources.json": "55d5fd0e1c444ca7c24c50866ab06a379707c051e5fbf45b9f747812d23320e7",
+    "release-sources.json": "4f34fe9fc78fceac9f0417c2f18a8581b29dd7542a0522f141cfddfb87335908",
     "assets/symbole/counter-luck-eberos-v2.png": "db76d8e617a8e809438297fc58269999c37e46b6ebef8df50fa4bc8c7006186e",
-    "data/eberos-zwischenfurt-npc-set-v1.js": "862a26634e439a2173ec5316773b2a05c42cc1317d35c1617b07e630793deac2",
-    "data/eberos-party-ui-v1832.js": "6bf76e6ce96d28203f66a3d9b79498ba422dbb36b837b4eb1fe55722e0bb2212",
-    "data/eberos-spiel-charakter.js": "899f6f6b2221aed8c57f7f461697fa8a84ff615b0392ce17aa079cfb6aa7515b",
-    "data/eberos-bootstrap-v1.8.47.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
-    "data/eberos-runtime-v1.8.47.js": "3794f3f3ec078d5ede59e4d6544fa66515b8a3b8b1157f0332b95c38a40d58a4",
-    "index.html": "90e4757ea0ca6414853e8c87f5e35aecbceb4b0b498965e6b433ab7787237d45",
-    "eberos-charakter-builder.html": "90e4757ea0ca6414853e8c87f5e35aecbceb4b0b498965e6b433ab7787237d45",
-    "manifest.webmanifest": "aaadde12c812d4a544c8bc72655640ab74e2a9ee8152f8b2040ad1a8e52baffd",
-    "service-worker.js": "ffe7104a6dc3304b203391a5b38b26ca2990b8904ef3ac44783f90383ca8150a",
-    "Start-Eberos-PWA.ps1": "7a63bd00add528f7fcfbec27136fc85f9310289cfc1675cc09bd588a088f164d",
-    "eberos-local-server.cjs": "0870e1b0562929e9602886610e27dba284f8d3b4e5453864771451619264f68f",
-    "data/eberos-startup-v1.8.27.js": "f9135019edb3e0b6449045d1e1c6ce9da1a9c0c617fef9298c9235e39c975458",
-    "data/eberos-v1.8.27.js": "618357a38ee5fc64c2518de57e1e0c751c9f3515025c404257ba6f8f585c7a12"
-  },
-  "generatedSha256": {
-    "assets/symbole/counter-luck-eberos-v2.png": "db76d8e617a8e809438297fc58269999c37e46b6ebef8df50fa4bc8c7006186e",
-    "assets/symbole/soeldnerzeichen-v1.webp": "3585a389381952b4cd39759e8eafcc48cc900dfcfa411a9db97c46f4a4454323",
-    "data/eberos-party-ui-v1832.js": "88d4f8fbab933cf95af7710c4e27604a254bde48d4d73f62fa564250f1676042",
-    "data/eberos-spiel-charakter.js": "2351fdb1b8f97ed70eeeec47f0b8ae1ae9ffd793eeafc067532f27c97af57977",
-    "data/eberos-soeldnerzeichen.js": "509157eae29b00f3838cb7f62ebeff516b4c369ba386a60300fcc6664bf9aa42",
     "data/eberos-bootstrap-v1.8.48.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
     "data/eberos-runtime-v1.8.48.js": "35ef2df5f9f02dabe7fa6affd6b8461f9525b3fa4746d073f24359e8c633e7a3",
     "index.html": "3b8cd92d1070e091894344b9fa750d0928804a49500d00a3f2e1e2ecd65a38d9",
@@ -47,44 +27,28 @@
     "data/eberos-startup-v1.8.27.js": "c9a04948ff85c8eab218140d9cf9a485864b18d1c214ca29594448cf24cfe6c0",
     "data/eberos-v1.8.27.js": "c8551323d65cfcce8b8dd894ac39dd62660470a5c29d0090d1c1817fa3f428bc"
   },
+  "generatedSha256": {
+    "assets/symbole/counter-luck-eberos-v2.png": "db76d8e617a8e809438297fc58269999c37e46b6ebef8df50fa4bc8c7006186e",
+    "data/eberos-bootstrap-v1.8.49.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
+    "data/eberos-runtime-v1.8.49.js": "acaf8bffd255eef94438492fcdc08a42f190f7693facfe017ea69d7c21dff69e",
+    "index.html": "5adc82a0369faafcd30b82fa41996d0343ef4f71b9b90f5c7a03c7655b555535",
+    "eberos-charakter-builder.html": "5adc82a0369faafcd30b82fa41996d0343ef4f71b9b90f5c7a03c7655b555535",
+    "manifest.webmanifest": "4b736b9449492fe436ee27411b75cd4d48530d5486b70eae44a3cc59b84ca76a",
+    "service-worker.js": "06709265a62ae01bf8568baa5d4792680e834d413341161b140361ccbbb324b5",
+    "Start-Eberos-PWA.ps1": "e807c235bcd4c9becb827dc4907e460da11fc82d10c29e5909bfc2723652ec26",
+    "eberos-local-server.cjs": "d73c6f7cb46c121d290e76af314ea938d01486161b1dbed4aba5c700d5a7015c",
+    "data/eberos-startup-v1.8.27.js": "04919fc3a0ad8624be9881afac76932f5397a43820e1a8caa1f25e36b30a08a7",
+    "data/eberos-v1.8.27.js": "e7c49efb67cb366b3dbeea57ef8f72430a13a00f2c4b895108a1f2e1728230c1"
+  },
   "buildInputs": {
-    "scripts/build-v1848-soeldnerzeichen.mjs": "b60cb29146cb6d1e1dbd8ffa8eb7edb5651580489ec13d621fe60f807df51d45",
-    "scripts/test-soeldnerzeichen.mjs": "ec6854847ac5fbaef31225052b301087c4f71329cfbe16c0af8c2ab0af938337",
-    "scripts/soeldnerzeichen-atlas.py": "f35e4c2c74c80160f0db0a5f7a6599ce7055bafb0334c2b49c65557b01346b28",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/examples/npc-001.json": "4d1157e3bfc35149e0601a05114d15aeb20641ad95e680f9e8436747df415c3b",
     "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-luck-eberos-v2.png": "86c1e58e663f3fd732c9337b0b8f26df2c0851a75add6b25a144afc2a2f1a4e5",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/attributes/gold-v1/01-staerke-st.png": "18395861b004178847a31b3437dafd5f57a6179cf4ca30e70d8e68ab9fae2507",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/attributes/gold-v1/02-konstitution-ks.png": "9125202c87d638a40c92faef2d40a7e6a917cb4789ce9e8140c2ac0b74d631e5",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/attributes/gold-v1/03-geschick-gs.png": "a163c3e3cc1557a52c34c41bbf6bdca512deb5cd6fdff69983646237db7021a9",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/attributes/gold-v1/04-reflexe-rf.png": "9333906ad21f4c45dbc69a4c7b7ad6990bc165f1ed8604165b1dd7b2424e5678",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/attributes/gold-v1/05-fingerfertigkeit-ff.png": "7a996d708dea521d6cd3b3bf636b88861f6b49432818a7d1420efeedcb084122",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/attributes/gold-v1/06-wille-wl.png": "4ece86752708d0f7fe89ec064cc39d7ae5c8b5726ba06a9ca36f2b060ffbd62f",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/attributes/gold-v1/07-intelligenz-it.png": "9b13279fc67492be1294723d6e4c7603eb3967f0c2fa1ad72000b9b3c3d3cdab",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/attributes/gold-v1/08-intuition-in.png": "851c8bc384fa79a43ae95d87a954b5bcda410767fbdc0ecb7e5de3c597368930",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/attributes/gold-v1/09-charisma-cr.png": "367b6497c026d499376a9e7398ccbbe842e9b649d23552342e13d8258d4ab0da",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/attributes/gold-v1/10-wahrnehmung-wn.png": "288b045f538c2cc11c9051f664ff291b1f46481d2491b2ff64c7cba34188a64c",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-life-eberos-v2.png": "250c9a324e86e555e171d5956b1c8e53d40bb96a5c0b34347c7dabb3adcfdd71",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-stamina-eberos-v2.png": "739770ab3c1b8ff2190f6c7d8fa8eafe1ec89de0f3b11f2423c367d0edbadbde",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-focus-eberos-v2.png": "dab369c850925d550ae75387084cf3179272e315c1fccf4de0ed59eeafcbb755",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-mana-eberos-v2.png": "319a756587201064a577e0203a623294c59377c010963de907785ee3d494d487",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-faith-eberos-v2.png": "ed9d42ad6f4e0030922f516d7d2add7b182c7ac20da22cd99225f86e50f26303",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-darkness-eberos-v2.png": "2a22479f6ccb18ab63eedc7bc2de0647dc3cec29a74c1ae7607e24b80233a57b",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-dominance-eberos-v2.png": "b49124e5fe7f965b9672ebdd31fae25dde2dd7b696685e846d5e3ddcaae3e71d",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/professions/profession-service-eberos-v1.png": "d2d6805d99374fca6fdd48711dacaae759dc3216b364a8517b1dba39de2f8c9e",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/professions/profession-craft-eberos-v1.png": "32c72fd322f46ca9ce605d7ea2d289b1c308c114ecb8b3e79617cd071b0f42b4",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/professions/profession-wilderness-eberos-v1.png": "b3803fd3aa071bfe16a07340bf55a93238f8d3252a259ff39e6ab2dc94280144",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/professions/profession-combat-eberos-v1.png": "fb64e22d7d872c1723411331af5c52e77554611f15fa6cebe0e27fcbc328b9c2",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/professions/profession-travel-eberos-v1.png": "d46f13d787f1ff18ea10c3e0f2b17cbccfd4f656fc49bbd9edfc5c2c44989d3f",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/professions/profession-healing-eberos-v1.png": "605f63ee0bdff383dbde4f2a388dd4ccc98473c9c3d951f2e65e85ecae833fb3",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/professions/profession-lore-eberos-v1.png": "af9a1669b07da66b6a61ba81248fb533f66f0d42228613675130954e994a8ef8",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/professions/profession-shadow-eberos-v1.png": "0cd1a54e6ab6260bf546c31c8617dab8d9cb5eba3f4394e4829ba067d45f7b6f",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/professions/profession-arcane-eberos-v1.png": "b13f9f4fff9eea5dcb86d428e099d5ad2d058338181f669475adfe1efcd0eaae",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/professions/profession-faith-eberos-v1.png": "77d9079f55ca812aad4d03280267982e847450e33b03c356c5bedc7f35cc56a7",
-    "scripts/soeldnerzeichen-profil.js": "6466d4a530b212e5adda2c9a377624e81048b8a708bf8c1769d93ce46b1558ea"
+    "scripts/build-v1849-symbolgroessen.mjs": "26e1f50462e5a32cf921e8a44d47c868ecdaa9f5b97c1ee4f3e59bb526973fe6",
+    "scripts/test-soeldnerzeichen.mjs": "4f3eafd924465387f03627103ce9621b95c6e4ed3c0135587d897f6aa98869bf",
+    "scripts/soeldnerzeichen-werte.css": "cbb7bb93391bf3cb210307008b07f09da4daf2278ff3565059aa6f79fd19e383"
   },
   "removedFiles": [
-    "data/eberos-bootstrap-v1.8.47.js",
-    "data/eberos-runtime-v1.8.47.js"
+    "data/eberos-bootstrap-v1.8.48.js",
+    "data/eberos-runtime-v1.8.48.js"
   ],
   "requiredTests": [
     "test-npc-card-typography",

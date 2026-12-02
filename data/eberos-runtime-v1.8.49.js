@@ -22196,7 +22196,7 @@ Object.assign(window.Eberos,{version:V1725_VERSION,revision:V1725_REVISION,schem
 
 /* Eberos v1.8.27 · layout-sichere Kartenbilder in Builder und Kampagnenmodul */
 (function installV181Foundation(){
-  const VERSION='1.8.48',REVISION='soeldnerzeichen-1',SCHEMA=46,RULES=22,BACKEND_APP_VERSION='1.8.0',BACKEND_SCHEMA=30,core=window.EberosOpenPlayCore;
+  const VERSION='1.8.49',REVISION='symbolgroessen-1',SCHEMA=46,RULES=22,BACKEND_APP_VERSION='1.8.0',BACKEND_SCHEMA=30,core=window.EberosOpenPlayCore;
   if(!core)throw new Error('Open-Play-Kern v1.8.0 fehlt.');
   if(typeof LOCAL_DRAFT_REPOSITORY==='undefined')throw new Error('LocalDraftRepository ist nicht mit dem Builder verbunden.');
   const commandService=new core.DraftCommandService({repository:LOCAL_DRAFT_REPOSITORY,appVersion:VERSION,schemaVersion:SCHEMA});
@@ -24886,7 +24886,7 @@ window.EBEROS_RUSSKLINGEN_NPC_SET_V1={"format":"eberos-npc-set-catalog","formatV
 
 /* Eberos v1.8.27: ein einziger sichtbarer Abschluss nach allen Fachmodulen. */
 (()=>{
-  const VERSION='1.8.48',REVISION='soeldnerzeichen-1';
+  const VERSION='1.8.49',REVISION='symbolgroessen-1';
   const badge=document.querySelector('.brand small');if(badge)badge.textContent='v'+VERSION;
   Object.assign(window.Eberos,{version:VERSION,revision:REVISION});
   window.Eberos.runtimeDistribution=Object.freeze({"revision":"zusatzdeck-1","bootstrapSources":3,"runtimeSources":54,"startupScriptRequests":2});
