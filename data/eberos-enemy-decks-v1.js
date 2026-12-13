@@ -61,8 +61,66 @@
  const message=node('p');message.setAttribute('role','status');
  const button=(name,fn)=>{const b=node('button',name);b.type='button';b.onclick=()=>{try{fn()}catch(e){message.textContent=e.message}};return b};
  function select(label,options){const wrap=node('label',label),e=node('select');e.setAttribute('aria-label',label);for(const [id,name]of options){const o=node('option',name);o.value=id;e.append(o)}wrap.append(e);return{wrap,e}}
+// Included in the local enemy dialog, sharing its controls, storage and NPC factory.
+const pride=globalThis.EBEROS_STEPPENLOEWEN_V1;
+function instantiateLion(recordId){
+  const record=pride.records.find(row=>row.id===recordId);
+  if(!record)throw Error('Unbekannter Steppenlöwe.');
+  const fresh=newAuxEntry('npc',record.name);
+  Object.assign(fresh,clone(record.builder.npcSheet),{id:fresh.id,layout:fresh.layout});
+  ensureOwnerV177(fresh);
+  return fresh;
+}
+function addLions(records){
+  const list=records.map(record=>instantiateLion(record.id));
+  ch().auxiliaryTabs.push(...list);
+  save();
+  renderAll();
+  message.textContent=list.map(o=>o.name).join(', ')+' hinzugefügt. Die NPC-Reiter lassen sich einzeln bearbeiten.';
+  return list;
+}
+function showLions(){
+  dialog.replaceChildren();
+  const bar=node('div');
+  bar.className='enemy-catalog-controls';
+  bar.append(button('Schließen',()=>dialog.close()),button('Die Rußklingen',()=>{message.textContent='';render();dialog.scrollTop=0}));
+  const actions=node('div');actions.className='enemy-catalog-controls';
+  const filter=node('input');filter.type='search';filter.placeholder='Name oder Kartencode';
+  filter.setAttribute('aria-label','Steppenlöwen durchsuchen');filter.style.width='min(100%, 16rem)';
+  const grid=node('div');grid.className='enemy-catalog-grid';
+  grid.style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,196px),1fr))';
+  const empty=node('p','Keine passende Löwenkarte gefunden.');empty.hidden=true;
+  const norm=s=>s.toLocaleLowerCase('de').replaceAll('ö','oe').replaceAll('ä','ae').replaceAll('ü','ue').replace(/[\s-]/g,'');
+  filter.oninput=()=>{
+    const query=norm(filter.value);
+    for(const entry of grid.children)entry.hidden=!entry.dataset.search.includes(query);
+    empty.hidden=[...grid.children].some(el=>!el.hidden);
+  };
+  actions.append(filter,button('Alle vier hinzufügen',()=>addLions(pride.records)),
+    button('Drei Löwinnen hinzufügen',()=>addLions(pride.records.filter(r=>r.id!=='andtheim-rotbart'))));
+  for(const record of pride.records){
+    const sheet=record.builder.npcSheet;
+    const card=node('article');card.className='enemy-catalog-card';card.dataset.lionRecord=record.id;
+    card.dataset.search=norm([record.cardNumber,record.name,record.roleLabel].join(' '));
+    const a=node('a');a.href=record.art.cardFront;a.target='_blank';a.rel='noopener';a.title='Wertekarte öffnen';
+    const img=node('img');img.src=a.href;img.alt='Wertekarte von '+record.name;
+    img.style.cssText='display:block;width:100%;height:auto;max-height:49vh;object-fit:contain;background:transparent';
+    a.append(img);
+    const {L,A,FO}=sheet.counters;
+    const btn=button('Als Gegner hinzufügen',()=>addLions([record]));
+    btn.setAttribute('aria-label',record.name+' als Gegner hinzufügen');
+    card.append(a,node('h3',record.name),
+      node('p',record.roleLabel+' · L '+L.max+' · A '+A.max+' · FO '+FO.max),btn);
+    grid.append(card);
+  }
+  message.textContent='';
+  dialog.append(bar,node('h2','Andtheimer Steppenlöwen'),node('p','Schursee · In der Nacht jagen drei Löwinnen. Rotbart bleibt am Wasser. Wähle eine Karte für die Großansicht.'),actions,message,grid,empty);
+  dialog.scrollTop=0;
+  filter.focus({preventScroll:true});
+}
+
  function render(){
-  dialog.replaceChildren();dialog.append(button('Schließen',()=>dialog.close()),node('h2','Gegnerdeck · Die Rußklingen'),node('p','12 eigenständige Gegner · Boss 600 CBP · Räuber 310–400 CBP · gesamte Ausrüstung und Beute 2 Gold'),message);
+  dialog.replaceChildren();dialog.append(button('Schließen',()=>dialog.close()),button('Andtheimer Steppenlöwen',showLions),node('h2','Gegnerdeck · Die Rußklingen'),node('p','12 eigenständige Gegner · Boss 600 CBP · Räuber 310–400 CBP · gesamte Ausrüstung und Beute 2 Gold'),message);
   const actions=node('div');actions.className='enemy-catalog-controls';actions.append(button('Alle zwölf Gegner hinzufügen',()=>{addBand();render();message.textContent='Zwölf neue Gegner mit eigenem Inventar hinzugefügt.'}),button('Lagerbeute hinzufügen',()=>{addCamp();render();message.textContent='Gemeinsame Lagerbeute als eigener Besitzreiter hinzugefügt.'}));dialog.append(actions);
   const grid=node('div');grid.className='enemy-catalog-grid';
   for(const r of catalog.records){const card=node('article');card.className='enemy-catalog-card';card.dataset.enemyRecord=r.id;const image=node('img');image.loading='lazy';image.src=r.art.portrait.replace(/\.png$/,'.preview.webp');image.onerror=()=>{image.onerror=null;image.src=r.art.portrait};image.alt=r.name;card.append(image,node('h3',r.name),node('p',`${r.roleLabel} · ${r.builder.editorialProfileV2.spent} CBP`),button('Als Gegner hinzufügen',()=>{add(r.id);render();message.textContent=r.name+' mit eigenem Inventar hinzugefügt.'}));grid.append(card)}dialog.append(grid);
@@ -74,5 +132,5 @@
  }
  function open(){render();if(!dialog.open)dialog.showModal()}
  const trigger=button('Gegnerdecks',open);trigger.id='open-enemy-decks-v1';(document.querySelector('.topbar')||document.body).append(trigger);
- const api={catalog,instantiate,add,addBand,addCamp,transfer,transferMoney,gmTemplate,open};globalThis.EberosEnemyDecks=api;globalThis.Eberos.enemyDecks=api;
+ const api={steppenloewen:{catalog:pride,instantiate:instantiateLion},catalog,instantiate,add,addBand,addCamp,transfer,transferMoney,gmTemplate,open};globalThis.EberosEnemyDecks=api;globalThis.Eberos.enemyDecks=api;
 })();

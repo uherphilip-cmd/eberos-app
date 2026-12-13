@@ -74,6 +74,7 @@
       if(effect.sourceType==='item' && typeof effectIsActiveV177==='function' && !effectIsActiveV177(owner,effect))continue;
       collectModules(values, effect.modules ?? effect.resistanceEffectsV1819);
     }
+    for(const [id,value] of EberosSetCards.values(owner,'resistance'))addModifier(values,id,value);
     return values;
   }
 
@@ -105,7 +106,10 @@
           : 'sekundärer Umweltwert · Grundwert 0 + Quellen',
       });
     }
-    return [...rows, ...resistanceRows];
+    const checks=[];
+    for(const type of ['skill-roll','probe'])for(const [target,value] of EberosSetCards.values(owner,type))
+      checks.push({n:target+' (Probe)',v:value,f:'Probenbonus aus Setkarten'});
+    return [...rows, ...resistanceRows,...checks];
   };
 
   if (originalPrepareCampaignSubmission) {

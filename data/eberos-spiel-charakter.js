@@ -150,7 +150,7 @@
           saveOwnerV173(owner,false);if(fav){draw();(rows.querySelector('button')||favOnly).focus({preventScroll:true})}
         },{'aria-label':skill.name+' als Favorit','aria-pressed':String(!!data.fav)});
         const open=button(skill.name,()=>details(owner,skill.id,skill.name,skillSpendInfoV179(owner,skill),open,false));
-        rows.append(el('div',{class:'spiel-skill','data-play-id':skill.id},[star,open,el('small',{text:skill.attrs+' · '+skill.use+' · Kauf '+data.level+' · Wirksam '+effective})]));
+        rows.append(el('div',{class:'spiel-skill','data-play-id':skill.id},[star,open,el('small',{text:skill.attrs+' · '+skill.use+' · Kauf '+data.level+' · Wirksam '+effective+(EberosSetCards.values(owner,'skill-roll').get(skill.name)?' · Probe +'+EberosSetCards.values(owner,'skill-roll').get(skill.name):'')})]));
       }
       if(!shown.length)rows.append(el('p',{text:fav?'Keine Favoriten markiert.':'Keine Fähigkeiten gekauft.'}));
     }
@@ -227,15 +227,15 @@
       group('effects','Aktive Effekte',body=>body.append(cardBody(owner,'effects')));
     }
     group('equipment','Ausrüstung & Vorräte',body=>{
+      body.append(window.EbGear.inventoryLink(owner));
       for(const item of owner.equipment||[]){
         const node=el('div',{'data-item-id':item.instanceId||item.id});
         const quantity=el('input',{type:'number',min:0,step:1,value:item.quantity}),equipped=el('input',{type:'number',min:0,step:1,max:item.quantity,value:item.equippedQuantity||0}),mode=el('select');
         for(const [key,name] of Object.entries(LOAD_STATES_V174))mode.append(el('option',{value:key,text:name}));
         mode.value=item.loadState;
-        quantity.onchange=()=>{item.quantity=item.qty=Math.max(0,+quantity.value||0);item.equippedQuantity=Math.min(item.equippedQuantity||0,item.quantity);saveLoadV174(owner,true)};
-        equipped.onchange=()=>{item.equippedQuantity=Math.max(0,Math.min(item.quantity,+equipped.value||0));saveLoadV174(owner,true)};
-        mode.onchange=()=>{item.loadState=mode.value;if(mode.value==='equipped'&&!item.equippedQuantity)item.equippedQuantity=item.quantity;saveLoadV174(owner,true)};
+        window.EbGear.bind(owner,item,quantity,mode,equipped);
         node.append(heading(item.name||'Gegenstand',3),el('small',{text:[item.description,itemStatTextV174(item)].filter(Boolean).join(' · ')}),equipmentFieldV174('Anzahl',quantity),equipmentFieldV174('Beladungsstatus',mode),equipmentFieldV174('Davon ausgerüstet',equipped));
+        node.append(window.EbGear.inventoryLink(owner,item));
         body.append(node);
       }
       body.append(cardBody(owner,'gold'),cardBody(owner,'rations'));
@@ -246,9 +246,10 @@
     for(const note of (owner.layout||[]).filter(c=>c.type==='text'&&c.data?.showInPlay))group(note.id,note.title||'Freier Text',body=>body.append(owner===ch()?renderCardBody(note):renderAuxCardBody(note,owner)));
     return card;
   }
+  window.ebGearPlayOwner=()=>isPlaying()?currentOwner():activeLayoutOwner();
   function renderPlay(){
     const owner=currentOwner(),root=el('div',{class:'spiel-bogen','data-owner-id':owner.id});
-    root.append(heading(ownerName(owner),1));
+    root.append(owner.type==='possession'?heading(ownerName(owner),1):window.EbGearUI.panel(owner,ownerName(owner)));
     if(owner.type!=='possession'){
       const model=selection(owner),skills=titleCard('Fähigkeiten');skills.dataset.playSkills='';
       showSkills(owner,skills,model);const grid=el('div',{class:'spiel-grid'});

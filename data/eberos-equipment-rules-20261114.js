@@ -42,6 +42,7 @@
       const max=maximum(item),value=item.structurePointsCurrent;
       item.structurePointsCurrent=value===null||value===undefined?max:Math.max(0,Math.min(max,Number(value)||0));
     }else{item.baseStructurePoints=0;item.structurePointsCurrent=0;item.protection=0;}
+    EberosSetCards.refresh(item,raw);
     return item;
   }
 
@@ -50,7 +51,7 @@
     const modules=[];
     for(const skill of item.equipmentSkillBonuses||[]){const target=SKILLS.find(row=>row.name===skill.name)?.id;if(target)modules.push({id:'equipment-skill-'+target,type:'skill',target,operation:'add',value:skill.value,polarityV1710:'bonus',amountV1710:skill.value});}
     if(item.initiativeBonus)modules.push({id:'equipment-initiative',type:'derived',target:'initiative',operation:'add',value:item.initiativeBonus,polarityV1710:'bonus',amountV1710:item.initiativeBonus});
-    return modules;
+    return modules.concat(EberosSetCards.numeric(item));
   }
   function syncOwner(owner){
     for(const item of owner.equipment||[]){
@@ -96,7 +97,8 @@
     return owner.activeEffectsV177;
   };
   const oldActive=effectIsActiveV177;
-  effectIsActiveV177=function(owner,effect){if(effect.sourceType==='item'&&isBroken(itemForEffectV177(owner,effect)||{}))return false;return oldActive(owner,effect)};
+  effectIsActiveV177=function(owner,effect){if(effect.equipmentRulesManaged && EberosSetCards.definition(itemForEffectV177(owner,effect)||{})?.setCardRules.permanent)return effect.active!==false && Number(itemForEffectV177(owner,effect)?.quantity)>0;
+    if(effect.sourceType==='item'&&isBroken(itemForEffectV177(owner,effect)||{}))return false;return oldActive(owner,effect)};
   const oldSummary=combatEquipmentSummaryV174;
   combatEquipmentSummaryV174=function(owner){
     syncOwner(owner);
@@ -104,7 +106,7 @@
     return oldSummary({...owner,equipment});
   };
   const oldRender=renderItemRulesV174;
-  renderItemRulesV174=function(owner,item,index){syncOwner(owner);const box=oldRender(owner,item,index);if(item.isMaterial){box.prepend(el('p',{class:'notice equipment-structure-summary',text:(item.protection>0?'Rüstung '+(isBroken(item)?0:Number(item.protection))+' · ':'')+'Struktur '+item.structurePointsCurrent+'/'+maximum(item)+(isBroken(item)?' · zerstört / unbrauchbar':'')}));}return box;};
+  renderItemRulesV174=function(owner,item,index){syncOwner(owner);const box=oldRender(owner,item,index);if(item.isMaterial){box.prepend(el('p',{class:'notice equipment-structure-summary',text:(item.protection>0?'Rüstung '+(isBroken(item)?0:Number(item.protection))+' · ':'')+'Struktur '+item.structurePointsCurrent+'/'+maximum(item)+(isBroken(item)?' · zerstört / unbrauchbar':'')}));}return EberosSetCards.controls(box,owner,item);};
   const oldSave=saveOwnerV173;saveOwnerV173=function(owner,...args){syncOwner(owner);return oldSave(owner,...args)};
   const oldMigrate=migrateState;migrateState=function(data){return syncData(oldMigrate(data))};
   function prepareSubmission(payload,owner){payload.equipmentRulesRevision=revision;payload.clientEquipmentStructure=[owner,...(owner.auxiliaryTabs||[])].flatMap(holder=>(holder.equipment||[]).filter(item=>item.isMaterial).map(item=>({ownerId:holder.id,instanceId:item.instanceId,catalogId:item.catalogId||null,materialId:item.materialId||null,name:item.name,quantity:item.quantity??1,maximum:maximum(item),current:item.structurePointsCurrent,armor:isBroken(item)?0:Number(item.protection)||0,destroyed:isBroken(item),scope:item.durability?.scope||null,damageMode:'narrative-events-only'})));return payload;}

@@ -112,7 +112,7 @@ html[data-theme="Sternenarchiv"],html[data-theme="Blutmond"],html[data-theme="Ma
 
 .lore-panel>section{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}.lore-toolbar,.lore-actions,.lore-tags{display:flex;gap:.45rem;flex-wrap:wrap;align-items:end}.lore-toolbar>.field{flex:1 1 14rem}.lore-card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:.7rem;margin-top:.7rem}.lore-card-list.compact{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}.lore-card{padding:.8rem;border:1px solid var(--border);border-radius:9px;background:var(--panel);min-width:0;overflow-wrap:anywhere}.lore-card.archived{opacity:.68}.lore-card h4{margin:.05rem 0 .45rem}.lore-preserve{white-space:pre-wrap}.lore-tags{margin:.35rem 0}.lore-tag{display:inline-block;padding:.18rem .45rem;border:1px solid var(--border);border-radius:999px;background:var(--panel-alt);font-size:.8rem}.lore-tag-open-core,.lore-tag-gm-truth{border-color:var(--accent-2)}.lore-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.7rem 0}.lore-form>.field:has(textarea),.lore-form>.lore-actions{grid-column:1/-1}.lore-form textarea{min-height:7rem}.campaign-lore-player{margin-top:1rem;padding:1rem;border:2px solid var(--accent-2);border-radius:10px;background:var(--panel-alt)}@media(max-width:700px){.lore-form{grid-template-columns:1fr}.lore-form>.field:has(textarea),.lore-form>.lore-actions{grid-column:1}.lore-card-list{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="./assets/fonts/fonts.css?v=1.8.49-symbolgroessen-1">
+<link rel="stylesheet" href="./assets/fonts/fonts.css?v=1.8.52-ruestkammer-1">
 <style>.combat-rules-disclosure>summary{cursor:pointer;font-weight:600}.combat-rules-disclosure[open]>summary{margin-bottom:.5em}@media print{.combat-rules-disclosure{display:none!important}}</style>
 <link rel="stylesheet" href="./assets/symbole/symbole.css">
 <meta name="eberos-originalmedien" content="">
@@ -198,10 +198,544 @@ html[data-theme="Sternenarchiv"],html[data-theme="Blutmond"],html[data-theme="Ma
 
 @media print{.mercenary-profession::before{content:none}}
 </style>
+<style id="ruestkammer-css">
+@media screen{
+:root{--rp-line:color-mix(in srgb,var(--border) 72%,var(--panel-bg));--rp-notice:var(--header-bg);--rp-strong:var(--header-text);--rp-face:'EB Garamond',Georgia,serif;--rp-ui:'Segoe UI',system-ui,sans-serif}
+html[data-theme=Finsternis]{--rp-notice:#ece7df;--rp-strong:#161514;--rp-line:#343330}
+html[data-theme=Sternenarchiv]{--rp-notice:#d7e5fd;--rp-strong:#101c35}
+#app.play .sticky-shell-v188 .topbar{gap:7px;align-items:center;padding:9px 16px}
+#app.play .sticky-shell-v188 .topbar>.toolbar{flex:0 1 auto;margin:0 0 0 auto;gap:6px;min-width:0}
+#app.play .sticky-shell-v188 .topbar>.stats{flex:0 1 auto;gap:7px;margin:0}
+#app.play .topbar .pill{font:500 12px/1.35 var(--rp-ui);padding:4px 8px;white-space:nowrap}
+#app.play .topbar .open-play-pill{background:transparent;color:inherit;border-color:color-mix(in srgb,var(--header-text) 28%,transparent)}
+#app.play .topbar button{font:500 13px/1.4 var(--rp-ui);padding:8px 10px;min-height:39px;background:color-mix(in srgb,var(--header-text) 6%,var(--header-bg));border-color:color-mix(in srgb,var(--header-text) 18%,var(--header-bg));color:var(--header-text);white-space:nowrap}
+#app.play .topbar button:hover{border-color:var(--header-text)}
+#app.play #mainTabs{border-block:1px solid var(--rp-line);padding:6px 15px;gap:5px}
+#app.play #mainTabs button{background:transparent;border-color:transparent;padding:7px 12px;min-height:40px;color:var(--text);font:500 15px/1.3 var(--rp-ui)}
+#app.play #mainTabs button.active{background:var(--rp-notice);color:var(--rp-strong);font-weight:600}
+#app.play #mainTabs button:not(.active):hover{background:var(--panel-alt);border-color:var(--border)}
+.app.play .spiel-bogen{max-width:1590px;margin:0 auto}
+.app.play .spiel-bogen .spiel-card{background:var(--panel-bg);border-color:var(--rp-line);color:var(--text);padding:17px 20px}
+.app.play .spiel-bogen .spiel-card h2{color:var(--text);font:500 26px/1.14 var(--rp-face);margin-bottom:13px}
+.app.play .spiel-card :is(.spiel-skill,.spiel-entry,details+details){border-color:var(--rp-line)}
+.app.play .spiel-card button{color:var(--text);font-size:15px}
+.app.play .spiel-card button[aria-pressed=true]{color:var(--rp-strong);background:var(--rp-notice)}
+.app.play .spiel-counter{gap:6px}
+.app.play .spiel-counter span,.app.play .spiel-counter small{color:var(--muted);font:500 14px/1.35 var(--rp-ui)}
+.app.play .spiel-counter small{font-size:12px}
+.app.play .spiel-counter input{font:500 18px/1.25 var(--rp-ui);padding:7px 11px;border-color:var(--rp-line);color:var(--text);background:var(--sheet-bg)}
+.app.play .spiel-bogen .spiel-card .spiel-counters{margin-bottom:16px;gap:12px;grid-template-columns:repeat(8,minmax(0,1fr))}
+.app.play .spiel-bogen .spiel-card summary{font:500 14px/1.4 var(--rp-ui)}
+.rp-profile{position:relative;isolation:isolate;display:grid;grid-template-columns:156px minmax(0,1fr) clamp(220px,22vw,285px);gap:clamp(18px,2.1vw,36px);align-items:center;background:var(--panel-bg);border:1px solid var(--rp-line);border-radius:9px;color:var(--text);padding:16px 21px 16px 16px;margin:0 0 13px;overflow:hidden}
+.rp-profile:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--ornament-image) 67% 46% / auto 155% no-repeat;opacity:.065}
+html[data-theme=Finsternis] .rp-profile{background:linear-gradient(111deg,#171715 0,#0e0e0e 33%,#080808 74%,#0a0a0a)}
+html[data-theme=Finsternis] .rp-profile:before{filter:invert(1);opacity:.09}
+.rp-profile button,.rp-portrait-view button{border:1px solid var(--rp-line);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--sheet-bg);color:var(--text);min-width:0;min-height:44px;font:500 15px/1.32 var(--rp-ui)}
+.rp-profile button:hover,.rp-portrait-view button:hover{background-color:var(--panel-alt);border-color:var(--text)}
+.rp-profile button:focus-visible,.rp-portrait-view button:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.rp-profile .rp-portrait{position:relative;padding:0;display:block;width:100%;height:auto;aspect-ratio: .90;align-self:start;overflow:hidden;isolation:isolate;border-radius:6px;border-color:color-mix(in srgb,var(--text) 45%,var(--border));background:var(--sheet-bg)}
+.rp-portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 25%}
+.rp-portrait:not(.vacant) .rp-symbol{position:absolute;display:grid;place-items:center;bottom:7px;right:7px;padding:4px;border-radius:4px;color:#fff;background:#000a}
+.rp-portrait.vacant{display:flex;flex-direction:column}
+.rp-symbol,.rp-symbol svg{display:inline-flex;height:20px;width:20px;box-sizing:content-box;flex:none}
+.rp-identity{min-width:0;align-self:center}
+.rp-label{font:600 11px/1.3 var(--rp-ui);text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.spiel-bogen .rp-profile h1{font:500 clamp(36px,3.8vw,52px)/1.07 var(--rp-face);margin:4px 0 8px;color:var(--text);overflow-wrap:anywhere}
+.rp-numbers{display:flex;flex-wrap:wrap;gap:6px 0;color:var(--muted);font:400 15px/1.4 var(--rp-ui)}
+.rp-numbers>span{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}
+.rp-numbers>span+span:before{content:'';border-left:1px solid var(--border);height:12px;margin:0 9px 0 16px}
+.rp-numbers b{color:var(--text);font-weight:600}
+.rp-gear{display:flex;gap:7px;margin-top:16px;flex-wrap:wrap}
+.rp-gear .rp-icon{position:relative;display:grid;padding:0;min-height:0;min-width:0;aspect-ratio:1;width:46px;height:46px;border-radius:5px;border:1px solid var(--rp-line);overflow:hidden}
+.rp-gear .rp-icon img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 42%;position:absolute;inset:0}
+.rp-gear .rp-icon:hover{box-shadow:0 0 0 2px var(--text)}
+.rp-naked{font:400 14px/1.4 var(--rp-ui);color:var(--muted)}
+.rp-controls{display:grid;gap:9px;min-width:0}
+.rp-controls .rp-action,.rp-portrait-view .rp-action{min-height:48px;color:var(--rp-strong);background:var(--rp-notice);border-color:var(--rp-notice);font-weight:650;font-size:16px}
+.rp-controls .rp-action:hover,.rp-portrait-view .rp-action:hover{background:color-mix(in srgb,var(--rp-notice) 90%,var(--rp-strong))}
+.rp-controls .rp-sets{padding:9px 11px 9px 15px;background:var(--panel-alt);font-size:14px}
+.rp-sets .rp-set-name{margin-left:auto;font:500 20px/1.2 var(--rp-face);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-controls .rp-forms{font:500 14px/1.4 var(--rp-ui);min-height:42px}
+dialog.rp-portrait-view{padding:0;width:min(482px,94vw);max-height:96dvh;background:var(--panel-bg);color:var(--text);border:1px solid var(--border);border-radius:10px}
+.rp-photo-head,.rp-photo-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 15px;flex-wrap:wrap}
+.rp-photo-head h2{margin:0;font:500 30px/1.1 var(--rp-face);overflow-wrap:anywhere}
+.rp-photo-head .rp-photo-close{font-size:24px;width:44px;padding:0}
+.rp-photo-tools{justify-content:center;padding-block:14px}
+.rp-photo-stage{background:var(--sheet-bg);text-align:center;overflow-wrap:anywhere}
+.rp-photo-stage img{display:block;width:100%;object-fit:contain;max-height:calc(95dvh - 164px)}
+.rp-photo-thumbs{display:flex;justify-content:center;gap:5px}
+.rp-photo-thumbs button{padding:2px}
+.rp-photo-thumbs button img{width:48px;height:55px;object-fit:cover}
+.rp-photo-thumbs button[aria-pressed=true]{border-color:var(--accent)}
+@media(max-width:1300px){
+ #app.play .sticky-shell-v188 .topbar>.stats{flex:1 1 50%}
+ #app.play .sticky-shell-v188 .topbar>.toolbar{margin:0}
+ .app.play .spiel-bogen .spiel-card .spiel-counters{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ #app.play .sticky-shell-v188 .topbar>.stats{flex:1 1 55%}
+ #app.play .sticky-shell-v188 .topbar{gap:6px;padding:8px}
+ #app.play .topbar>.toolbar{flex:1 1 100%!important}
+ #app.play .topbar #open-travel-party-v1832,#app.play .topbar #open-enemy-decks-v1{order:1}
+ #app.play .sticky-shell-v188 .topbar>.toolbar{order:2}
+ .rp-profile{grid-template-columns:124px minmax(0,1fr) 175px;gap:16px;padding:13px}
+ .rp-gear .rp-icon{width:40px;height:40px}
+ .rp-gear{gap:5px;margin-top:11px}
+ .rp-numbers{font-size:13px}
+ .rp-numbers>span+span:before{margin:0 3px 0 9px}
+ .rp-controls .rp-sets{padding:8px}
+ .rp-controls .rp-sets b{font-size:17px}
+ .rp-controls{gap:6px}
+}
+@media(max-width:760px){
+ #app.play .sticky-shell-v188 .topbar>.stats{flex:1 1 0}
+ #app.play .topbar .stats #openPlayBadge,#app.play .topbar .stats #namePill{display:none}
+ #app.play .sticky-shell-v188 .topbar>.toolbar{order:3}
+ #app.play .topbar .brand{white-space:nowrap}
+ #app.play .topbar .brand small{display:none}
+ #app.play #mainTabs{padding:5px 8px}
+ #app.play #mainTabs button{font-size:14px;padding:6px 9px}
+ .app.play .spiel-bogen .spiel-card{padding:13px}
+ .rp-profile{grid-template-columns:112px minmax(0,1fr);gap:12px 15px}
+ .rp-controls{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:7px}
+ .rp-controls .rp-forms{grid-column:1/-1;min-height:41px}
+ .rp-controls .rp-action{font-size:14px;min-height:44px;padding:6px 8px}
+ .rp-controls .rp-sets{font-size:13px}
+ .rp-controls .rp-sets .rp-symbol{width:15px}
+ .rp-numbers{gap:3px 12px}
+ .rp-numbers>span{gap:4px}
+ .rp-numbers>span+span:before{display:none}
+ .rp-profile .rp-portrait{align-self:center}
+ .rp-gear{flex-wrap:nowrap;overflow-x:auto;padding-block:2px;scrollbar-width:thin}
+ .rp-gear .rp-icon{flex:none}
+}
+@media(max-width:570px){
+ .app.play .spiel-bogen .spiel-card .spiel-counters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rp-profile{padding:11px;grid-template-columns:99px minmax(0,1fr);gap:8px 13px}
+ .rp-identity{display:contents}
+ .rp-profile .rp-portrait{grid-row:1/4;align-self:start}
+ .rp-label{font-size:10px;letter-spacing:.13em;align-self:end}
+ .spiel-bogen .rp-profile h1{font-size:35px;margin:0;line-height:1}
+ .rp-numbers{font-size:13px;align-self:start}
+ .rp-gear{grid-column:1/-1;margin:0;gap:6px}
+ .rp-gear .rp-icon{width:42px;height:42px}
+ .rp-controls{margin-top:3px}
+ .rp-controls .rp-sets{gap:4px}
+}
+@media(max-width:380px){
+ .rp-profile{grid-template-columns:85px minmax(0,1fr);gap:6px 10px;padding:9px}
+ .rp-numbers{font-size:12px;gap:2px 6px}
+ .rp-gear .rp-icon{width:38px;height:38px}
+ .rp-controls .rp-action{font-size:13px;gap:4px}
+ .rp-controls .rp-action .rp-symbol{display:none}
+ .rp-controls .rp-sets{font-size:12px;padding:6px}
+ .rp-controls .rp-sets b{font-size:16px}
+}
+
+@media(max-width:970px){
+ #app.play .topbar button.rp-menu{display:flex;align-items:center;gap:3px;margin-left:auto;justify-content:center;min-height:40px;padding-inline:10px}
+ #app.play .topbar .rp-menu[aria-expanded=true] .rp-symbol{transform:rotate(180deg)}
+ #app.play .sticky-shell-v188 .topbar>.stats{flex:1 1 0}
+ #app.play .sticky-shell-v188 .topbar:has(.rp-menu):not(.rp-foldout)>.toolbar,#app.play .sticky-shell-v188 .topbar:has(.rp-menu):not(.rp-foldout)>button:not(.rp-menu){display:none}
+ #app.play .sticky-shell-v188 .topbar.rp-foldout>.toolbar{flex:1 1 100%!important;flex-wrap:wrap;order:1}
+ #app.play .sticky-shell-v188 .topbar.rp-foldout>button:not(.rp-menu){order:2}
+ .rp-profile:before{opacity:.035!important}
+}
+@media(max-width:600px){
+ #app.play .sticky-shell-v188 .topbar>.stats{justify-content:flex-end}
+ .app.play .spiel-bogen .spiel-card .spiel-counters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:389px){
+ #app.play .sticky-shell-v188 .topbar>.stats{display:none}
+}
+}
+
+
+@media screen{
+.rp-profile.rp-combo{
+ --head-width:clamp(150px,13.2vw,193px);
+ --inner:clamp(14px,1.52vw,25px);
+ --zone:clamp(51px,4.35vw,64px);
+ display:grid;grid-template-columns:var(--head-width) minmax(208px,1fr) minmax(0,2.95fr);
+ grid-template-areas:"face identity kit" "face form kit" "gems gems kit" "actions actions kit";
+ grid-template-rows:minmax(0,1fr) auto auto auto;
+ padding:var(--inner);column-gap:var(--inner);row-gap:11px;
+ background:var(--panel-bg);border-radius:8px;align-items:stretch;
+}
+html[data-theme=Finsternis] .rp-profile.rp-combo{background:linear-gradient(112deg,#151514,#0a0a0a 40%,#000 55%);color:var(--text)}
+.rp-combo:before{display:none}
+.rp-combo .rp-portrait{grid-area:face;align-self:stretch;width:100%;height:100%;min-height:188px;aspect-ratio:auto;background:var(--sheet-bg);box-shadow:0 2px 6px #0001}
+.rp-combo .rp-portrait:not(.vacant) .rp-symbol{border:1px solid #fff4}
+.rp-combo .rp-identity{grid-area:identity;min-width:0;display:block;align-self:center}
+.rp-combo .rp-label{font-size:11px;letter-spacing:.16em}
+.spiel-bogen .rp-combo h1{font-size:clamp(36px,3.8vw,52px);margin:3px 0 8px;line-height:1.04}
+.rp-combo .rp-numbers{display:grid;grid-template-columns:minmax(0,1fr);gap:0;white-space:normal}
+.rp-combo .rp-numbers>span{display:flex;align-items:baseline;justify-content:space-between;font:400 14px/1.35 var(--rp-ui);gap:6px;padding:4px 0}
+.rp-combo .rp-numbers>span+span:before{display:none}
+.rp-combo .rp-numbers b{font:600 16px/1.15 var(--rp-ui);font-variant-numeric:tabular-nums}
+.rp-active-form{grid-area:form;min-width:0}
+.rp-combo .rp-forms{font:500 14px/1.2 var(--rp-ui);width:100%;min-height:42px;padding:6px 9px;justify-content:center;gap:7px;background:var(--panel-alt)}
+.rp-combo .rp-controls{grid-area:actions;grid-template-columns:1fr 1fr;gap:10px;display:grid;min-width:0}
+.rp-combo .rp-controls button{width:100%;height:48px;min-height:44px;font-size:15px}
+.rp-combo .rp-controls .rp-sets{padding:7px 10px 7px 12px;gap:5px;font-size:14px}
+.rp-combo .rp-sets .rp-set-name{font-size:20px}
+.rp-ornaments{grid-area:gems;display:flex;align-items:center;gap:13px;border-block:1px solid var(--rp-line);padding:11px 0;min-width:0}
+.rp-jewelry-title{display:grid;gap:3px}
+.rp-jewelry-title>span{font:500 21px/1.15 var(--rp-face)}
+.rp-jewelry-title small{font:400 12px/1.26 var(--rp-ui);color:var(--muted)}
+.rp-token-list{min-width:0;flex:1}
+.rp-combo .rp-gear{display:flex;overflow-x:auto;flex-wrap:nowrap;gap:7px;margin:0;padding:3px;scrollbar-width:thin}
+.rp-combo .rp-gear .rp-gem{height:44px;width:44px;min-width:44px;min-height:44px;display:grid;place-items:center;flex:none;padding:0;border-radius:4px}
+.rp-gem.empty svg{width:26px;height:26px;display:block;color:var(--muted)}
+.rp-combo button.rp-new-jewel{flex:none;padding:0;min-height:44px;width:44px;font:400 23px/1 var(--rp-ui);background:var(--panel-alt)}
+.rp-combo button.rp-new-jewel:hover{border-color:var(--text)}
+.rp-board{
+ grid-area:kit;display:grid;min-width:0;position:relative;
+ grid-template-columns:minmax(0,1fr) clamp(171px,16vw,245px) minmax(0,1fr);
+ grid-template-rows:repeat(5,minmax(0,1fr));align-items:stretch;
+ padding:0 0 0 var(--inner);border-left:1px solid var(--rp-line);min-height:339px;
+}
+.rp-figure-wrap{position:relative;display:grid;place-items:center;grid-column:2;grid-row:1/6;isolation:isolate;color:var(--figure-line);min-width:0}
+.rp-figure-wrap #rpFigure{display:block;position:absolute;inset:0;width:100%;height:100%;background:var(--figure-bg);overflow:visible;border-radius:5px;pointer-events:none}
+#rpFigure .extras,#rpFigure .part{pointer-events:none}
+#rpFigure .extras path{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rpFigure .extras path.fine{opacity:.7}
+#rpFigure .sweep,#rpFigure .target{fill:none;stroke:transparent;stroke-width:67;stroke-linecap:round;stroke-linejoin:round}
+#rpFigure .target{pointer-events:stroke;cursor:pointer;touch-action:manipulation}
+#rpFigure .wave{fill:var(--figure-bg);opacity:.6;r:19}
+#rpFigure .ring{fill:var(--figure-bg);stroke:currentColor;stroke-width:3;r:13.5}
+#rpFigure .seed{fill:currentColor;opacity:0;r:9.5}
+#rpFigure .part.on .seed{opacity:1}
+#rpFigure .rp-hover .wave{r:24;fill:var(--figure-light);stroke:currentColor;stroke-width:2;opacity:.95}
+#rpFigure .rp-hover .sweep{stroke:var(--figure-light);opacity:.24}
+#rpFigure .part.on .ring{stroke:currentColor}
+.rp-board button.rp-zone{min-width:0;display:flex;width:100%;padding:6px 8px;gap:clamp(10px,1.1vw,17px);background:transparent;color:var(--text);border:0;border-radius:0;border-bottom:1px solid var(--rp-line);justify-content:flex-start;align-items:center;text-align:left}
+.rp-board button.rp-zone:nth-last-child(-n+2){border-bottom-color:transparent}
+.rp-board button.rp-zone.west{grid-column:1;flex-direction:row-reverse;text-align:right}
+.rp-board button.rp-zone.east{grid-column:3}
+.rp-board .rp-zone:hover,.rp-board .rp-zone.rp-hover,.rp-board .rp-zone:focus-visible{background:var(--panel-alt);border-radius:5px}
+.rp-board .rp-piece{position:relative;flex:none;width:var(--zone);height:var(--zone);border-radius:5px;display:grid;place-items:center;overflow:hidden}
+.rp-board .filled .rp-piece{border:1px solid var(--rp-line);background:var(--sheet-bg)}
+.rp-piece img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;position:absolute;inset:0}
+.rp-piece .glyph,.rp-piece .glyph svg{display:grid;place-items:center;width:100%;height:100%}
+.rp-piece .glyph svg{width:67%;height:67%;stroke-width:1.45;overflow:visible}
+.rp-zone-text{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;overflow-wrap:anywhere;hyphens:auto}
+.rp-zone-title{font:600 10.5px/1.26 var(--rp-ui);letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.rp-piece-name{font:500 clamp(16px,1.55vw,22px)/1.06 var(--rp-face);color:var(--text)}
+.rp-board .free .rp-piece,.rp-board .free .rp-piece-name{color:var(--muted)}
+.rp-board .free .rp-piece-name{font-size:17px}
+.rp-tip{box-sizing:border-box;position:absolute;z-index:9;pointer-events:none;width:max-content;max-width:min(360px,calc(100% - 18px));padding:10px 13px;border:1px solid var(--border);border-radius:6px;text-align:left;overflow-wrap:anywhere;background:var(--panel-bg);color:var(--text);font:400 13px/1.35 var(--rp-ui);box-shadow:0 6px 28px #0005}
+.rp-tip b{display:block;font:500 19px/1.14 var(--rp-face);margin-bottom:4px}
+.rp-tip[hidden]{display:none}
+@media(min-width:1500px){.rp-board{min-height:395px}.rp-combo .rp-portrait{min-height:219px}.rp-combo .rp-numbers>span{padding-block:6px}}
+@media(max-width:1190px){
+ .rp-profile.rp-combo{grid-template-columns:142px 175px minmax(0,1fr);--inner:14px;--zone:49px;row-gap:9px}
+ .rp-board{grid-template-columns:minmax(0,1fr) 154px minmax(0,1fr);min-height:320px}
+ .rp-board button.rp-zone{padding:4px 5px;gap:8px}
+ .rp-combo .rp-portrait{min-height:174px}
+ .rp-combo .rp-numbers>span{padding:3px 0;font-size:13px}
+ .rp-combo .rp-numbers b{font-size:15px}
+ .rp-combo .rp-controls button{font-size:14px}
+ .rp-ornaments{gap:9px;padding:9px 0}
+ .rp-combo .rp-gear{gap:6px}
+ .rp-zone-title{font-size:10px}
+ .rp-zone-text{gap:3px}
+ .rp-combo .rp-forms{font-size:13px}
+ .rp-combo .rp-controls .rp-sets{gap:4px;font-size:13px}
+ .rp-combo .rp-controls .rp-set-name{font-size:18px}
+}
+@media(min-width:721px) and (max-width:994px){
+ .rp-profile.rp-combo{grid-template-columns:116px 139px minmax(0,1fr);--inner:11px;--zone:42px;gap:8px 11px}
+ .rp-combo .rp-portrait{min-height:164px}
+ .rp-board{grid-template-columns:minmax(0,1fr) clamp(120px,16.3vw,150px) minmax(0,1fr);min-height:305px}
+ .rp-board button.rp-zone{gap:5px;padding-inline:3px}
+ .rp-combo .rp-controls .rp-action{font-size:13px;padding:6px;gap:5px}
+ .rp-combo .rp-controls .rp-sets{padding-inline:6px;font-size:12px}
+ .rp-combo .rp-sets .rp-set-name{font-size:16px}
+ .rp-combo .rp-controls{gap:6px}
+ .rp-combo .rp-controls button{height:44px}
+ .rp-combo .rp-numbers>span{font-size:12px;gap:3px}
+ .rp-combo .rp-numbers b{font-size:13px}
+ .rp-combo .rp-label{font-size:10px;letter-spacing:.08em}
+ .rp-combo .rp-forms{font-size:12px;gap:3px;padding:5px}
+ .rp-combo .rp-forms .rp-symbol{display:none}
+ .rp-ornaments{gap:6px;padding:7px 0}
+ .rp-jewelry-title>span{font-size:17px}
+ .rp-combo .rp-gear{gap:4px}
+ .rp-combo .rp-gear .rp-gem{min-width:39px;width:39px;min-height:39px;height:39px}
+ .rp-combo .rp-new-jewel{width:40px!important}
+ .rp-zone-title{font-size:9px;letter-spacing:.04em}
+ .rp-board .rp-piece-name,.rp-board .free .rp-piece-name{font-size:15px}
+ .rp-profile.rp-combo h1{font-size:34px}
+}
+@media(min-width:721px) and (max-width:830px){.rp-board .rp-piece-name{font-size:14px}}
+@media(max-width:720px){
+ .rp-profile.rp-combo{--inner:11px;--zone:43px;grid-template-columns:minmax(100px,.83fr) minmax(0,1.54fr);grid-template-areas:"face kit" "identity kit" "gems gems" "actions actions" "form form";gap:9px 12px;grid-template-rows:auto auto auto auto auto;padding:var(--inner)}
+ .rp-combo .rp-portrait{min-height:0;aspect-ratio:.86;height:auto;align-self:start}
+ .rp-combo .rp-identity{align-self:start}
+ .rp-active-form{justify-self:stretch}
+ .rp-combo .rp-forms{min-height:42px;justify-content:flex-start;background:transparent;padding-inline:10px}
+ .rp-combo .rp-forms:after{content:attr(data-choice);margin-left:auto;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .rp-combo .rp-label{display:none}
+ .spiel-bogen .rp-combo h1{font-size:30px;margin:0 0 5px;line-height:1.05}
+ .rp-combo .rp-numbers>span{font-size:11px;padding-block:2px;gap:3px;line-height:1.18}
+ .rp-combo .rp-numbers b{font-size:12px}
+ .rp-board{grid-template-columns:minmax(0,1fr) minmax(96px,46%) minmax(0,1fr);gap:1px 0;padding:0;border:0;min-height:0}
+ .rp-board button.rp-zone{display:flex;flex-direction:column!important;gap:3px;justify-content:center;align-items:center;text-align:center;padding:2px 0;border:none;min-height:44px}
+ .rp-zone-text{align-items:center}
+ .rp-zone-title{font:500 10px/1.06 var(--rp-ui);letter-spacing:0;text-transform:none;text-align:center}
+ .rp-board .rp-piece-name{display:none}
+ .rp-combo .rp-controls{gap:8px}
+ .rp-combo .rp-controls .rp-sets{padding-inline:9px}
+ .rp-combo .rp-controls .rp-action{padding:6px 9px}
+ .rp-combo .rp-controls button{height:44px}
+ .rp-combo .rp-ornaments{padding:6px 0}
+ .rp-combo .rp-gear .rp-gem{min-width:42px;width:42px;height:42px;min-height:42px}
+ .rp-combo .rp-gear{gap:5px}
+ .rp-combo .rp-ornaments{gap:8px}
+ .rp-jewelry-title>span{font-size:19px}
+ #rpFigure .ring{r:15}
+ #rpFigure .target{stroke-width:75}
+}
+@media(min-width:480px) and (max-width:720px){
+ .rp-profile.rp-combo{--zone:46px;grid-template-columns:clamp(142px,28vw,182px) minmax(0,1fr);column-gap:18px}
+ .rp-combo .rp-portrait{aspect-ratio:.95}
+ .rp-combo .rp-numbers>span{font-size:13px}
+ .rp-combo .rp-numbers b{font-size:14px}
+ .rp-board{grid-template-columns:minmax(0,1fr) clamp(123px,24vw,155px) minmax(0,1fr)}
+ .rp-board .rp-piece-name{display:none}
+ .rp-board .rp-zone-title{font-size:11px}
+}
+@media(max-width:479px){
+ .rp-profile.rp-combo{--inner:9px;--zone:35px;grid-template-columns:clamp(112px,31vw,144px) minmax(0,1fr);gap:8px}
+ .rp-combo .rp-numbers>span:last-child{flex-wrap:wrap}
+ .rp-board{grid-template-columns:minmax(0,1fr) clamp(92px,27vw,122px) minmax(0,1fr)}
+ .rp-zone-title{font-size:9.4px}
+ .rp-board .rp-piece{border-radius:4px}
+ .rp-board .free .rp-piece .glyph svg{width:72%;height:72%}
+}
+@media(max-width:365px){
+ .rp-profile.rp-combo{--zone:35px;--inner:7px;grid-template-columns:100px minmax(0,1fr);gap:7px}
+ .rp-board{grid-template-columns:minmax(0,1fr) 83px minmax(0,1fr)}
+ .rp-board .rp-zone-text{display:none}
+ .rp-combo .rp-controls button,.rp-combo .rp-controls .rp-sets{font-size:12px;gap:4px}
+ .rp-combo .rp-forms{font-size:12px;gap:4px}
+ .rp-combo .rp-forms .rp-symbol{display:none}
+ .rp-combo .rp-forms:after{font-size:11px}
+ .rp-combo .rp-controls .rp-set-name{font-size:16px}
+ .rp-combo .rp-controls .rp-action .rp-symbol{display:none}
+ .rp-combo .rp-numbers>span{font-size:10.5px}
+ .rp-combo .rp-numbers b{font-size:11px}
+ .rp-combo .rp-ornaments{gap:5px}
+ .rp-combo .rp-gear .rp-gem{min-width:38px;min-height:38px;width:38px;height:38px}
+}
+}
+
+
+/* Darstellungswahl bleibt lokal im Dialog, bis der Spieler sie übernimmt. */
+.topbar button.rp-menu{display:none!important}
+#app.play .topbar .stats #namePill{min-width:0;max-width:22vw;overflow:hidden;text-overflow:ellipsis}
+.spiel-bogen .rp-combo h1.rp-medium-name{font-size:clamp(23px,2.7vw,39px)}
+.spiel-bogen .rp-combo h1.rp-long-name{font-size:clamp(20px,2vw,32px);line-height:1.13}
+@media(max-width:994px){
+ .spiel-bogen .rp-combo h1.rp-long-name{font-size:19px}
+}
+#app.play .rp-portrait.vacant{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:13px}
+.rp-combo .rp-numbers>span{white-space:normal;overflow-wrap:anywhere}
+.rp-combo .rp-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rp-combo .rp-controls .rp-review{grid-column:1/-1;min-height:36px;height:auto;font-size:13px;padding:4px 8px}
+.rp-combo .rp-ornaments .rp-naked{font-size:12px}
+.rp-combo .rp-zone,.rp-combo .rp-gem{position:relative}
+.rp-count{position:absolute;top:3px;right:3px;border:1px solid var(--rp-line);background:var(--rp-notice);color:var(--rp-strong);border-radius:8px;font:600 11px/1.3 var(--rp-ui);padding:1px 5px}
+.rp-monogram{display:grid;place-items:center;width:100%;height:100%;font:600 23px/1 var(--rp-face);background:var(--panel-alt);border-bottom:3px solid var(--accent)}
+.rp-piece-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rp-tip{max-height:calc(100% - 16px);overflow:hidden}
+.rp-photo-head{position:sticky;top:0;background:inherit;z-index:1}
+.rp-photo-head h2{flex:1;min-width:0}
+.rp-photo-thumbs{padding-top:5px}
+.rp-photo-stage p{padding:40px 10px;margin:0}
+.rp-portrait-view [hidden]{display:none!important}
+.rp-portrait-view::backdrop{background:#0009;backdrop-filter:blur(4px)}
+body:has(.rp-portrait-view[open]){overflow:hidden}
+:is(.rp-figure-wrap,#rpLooks,.rp-swatches .swatch)[data-look=Waldkrone]{--figure-bg:#fff4d2;--figure-line:#36613d;--figure-light:#b88938;--rp-mat:#ead9ad;--rp-ink:#332a1d;--rp-edge:#bca87c}
+:is(.rp-figure-wrap,#rpLooks,.rp-swatches .swatch)[data-look=Finsternis]{--figure-bg:#000;--figure-line:#f5f5f5;--figure-light:#b33a3a;--rp-mat:#171717;--rp-ink:#f5f5f5;--rp-edge:#484848}
+:is(.rp-figure-wrap,#rpLooks,.rp-swatches .swatch)[data-look=Sternenarchiv]{--figure-bg:#0d1730;--figure-line:#a9c5f4;--figure-light:#d4b86b;--rp-mat:#152444;--rp-ink:#eaf3ff;--rp-edge:#425573}
+#rpLooks{width:min(900px,96vw);max-width:96vw;height:min(800px,95dvh,calc(85vw + 205px));background:var(--figure-bg);color:var(--rp-ink);border-color:var(--rp-edge);overscroll-behavior:contain}
+#rpLooks[open]{display:flex;flex-direction:column}
+#rpLooks h2{font-size:27px;color:inherit}
+#rpLooks button{background:transparent;color:inherit;border:1px solid transparent;padding:8px 11px}
+#rpLooks button:focus-visible{outline:2px solid var(--figure-line);outline-offset:1px}
+#rpLooks .rp-photo-close{font-size:24px;padding:0}
+#rpLooks .rp-swatches{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 12px 8px}
+#rpLooks .swatch{flex:0 1 173px;color:inherit}
+#rpLooks .swatch:before{content:'';flex:none;width:14px;height:14px;border:1px solid var(--rp-edge);background:var(--figure-bg);border-radius:50%;box-shadow:inset 0 0 0 2px var(--figure-line),0 0 0 1px #999}
+#rpLooks .swatch[aria-pressed=true],#rpLooks .swatch:hover{border-color:currentColor}
+#rpLooks .swatch[aria-pressed=true]:before{background:var(--figure-line)}
+#rpLooks .rp-tiles{display:grid;flex:1;min-height:170px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:10px;padding:4px 14px 14px}
+#rpLooks .pick{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border:1px solid var(--rp-edge);padding:9px 0 12px;gap:8px}
+#rpLooks .pick span{font:500 21px/1.1 var(--rp-face)}
+#rpLooks .pick svg{width:100%;min-height:0;flex:1}
+#rpLooks .pick[aria-pressed=true],#rpLooks .pick:hover{border-color:var(--figure-line);box-shadow:inset 0 0 0 .45px var(--figure-line)}
+#rpLooks .pick[aria-pressed=true]:after{content:'✓';position:absolute;right:8px;top:8px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--figure-line);color:var(--figure-bg);font:700 15px/1 var(--rp-ui)}
+#rpLooks .rp-look-foot{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;background:var(--rp-mat);padding:12px 18px;font:400 15px/1.3 var(--rp-ui)}
+#rpLooks .rp-look-foot label{display:flex;gap:7px;align-items:center;margin-right:auto;color:inherit;font:inherit}
+#rpLooks .rp-look-foot input{width:19px;height:19px;accent-color:var(--figure-line)}
+#rpLooks .rp-neutral{border-color:var(--rp-edge)}
+#rpLooks .rp-action{background:var(--figure-line);color:var(--figure-bg);font-size:15px}
+@media screen and (max-width:970px){
+ #app.play .topbar button.rp-menu{display:flex!important}
+}
+@media(max-width:640px){
+ #rpLooks{height:min(94dvh,calc(69vw + 238px));width:97vw;max-width:97vw}
+ #rpLooks .rp-photo-head{padding:6px 9px}
+ #rpLooks h2{font-size:21px}
+ #rpLooks .rp-swatches{padding:0 7px 7px;gap:2px}
+ #rpLooks .swatch{padding:5px 1px;gap:5px;font:500 clamp(10px,2.9vw,13px)/1 var(--rp-ui)}
+ #rpLooks .swatch:before{width:9px;height:9px}
+ #rpLooks .rp-tiles{padding:4px 7px 9px;gap:4px}
+ #rpLooks .pick{padding:8px 0;gap:5px}
+ #rpLooks .pick span{font:500 clamp(10px,2.85vw,14px)/1.2 var(--rp-ui)}
+ #rpLooks .pick[aria-pressed=true]:after{width:15px;height:15px;right:4px;top:4px;font-size:11px}
+ #rpLooks .rp-look-foot{justify-content:center;font-size:12px;padding:10px}
+ #rpLooks .rp-look-foot label{width:100%;justify-content:center}
+ #rpLooks .rp-look-foot button{font-size:14px}
+}
+@media print{.rp-combo,.rp-portrait-view,.topbar .rp-menu{display:none!important}}
+
+
+/* Gemeinsame Inventardialoge im Spiel und im Charakterbau */
+#ebGearDialog{width:min(640px,96vw);max-width:96vw;max-height:92dvh;background:var(--panel-bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:0;box-shadow:0 12px 64px #0006;overflow:hidden;font-family:var(--rp-ui,system-ui)}
+#ebGearDialog[open]{display:flex;flex-direction:column}
+#ebGearDialog::backdrop{background:#0009;backdrop-filter:blur(3px)}
+body:has(#ebGearDialog[open]){overflow:hidden}
+#ebGearDialog header,#ebGearDialog footer{display:flex;align-items:center;padding:12px 18px;gap:8px;flex-shrink:0;flex-wrap:wrap}
+#ebGearDialog header{justify-content:space-between;border-bottom:1px solid var(--border);flex-wrap:nowrap}
+#ebGearDialog h2,#ebGearDialog h3{margin:0;line-height:1.13;font-family:var(--rp-face,serif);overflow-wrap:anywhere}
+#ebGearDialog h2{font-size:clamp(22px,4vw,30px)}
+#ebGearDialog h3{font-size:22px;margin-top:8px}
+#ebGearDialog footer{justify-content:flex-end;border-top:1px solid var(--border);background:var(--panel-alt)}
+#ebGearDialog .gear-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#ebGearDialog button,.gear-links button,button.gear-link{font:500 14px/1.26 var(--rp-ui,system-ui);min-height:44px;padding:8px 13px;border:1px solid var(--border);background:var(--panel-alt);border-radius:6px;color:var(--text);white-space:normal;overflow-wrap:anywhere}
+#ebGearDialog button:hover,.gear-links button:hover,button.gear-link:hover{border-color:var(--text)}
+#ebGearDialog button:disabled{opacity:.57;cursor:default}
+#ebGearDialog .gear-x{font-size:24px;padding:0;flex:0 0 42px;border-color:transparent;background:transparent}
+#ebGearDialog .gear-primary{background:var(--text);color:var(--panel-bg);font-weight:700}
+#ebGearDialog .gear-list{display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+#ebGearDialog .gear-grid{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#ebGearDialog .gear-row{display:flex;gap:12px;align-items:center;justify-content:flex-start;text-align:left;background:transparent;padding:10px;overflow-wrap:anywhere;min-width:0}
+#ebGearDialog [hidden]{display:none}
+#ebGearDialog .gear-row[aria-pressed=true]{border-color:var(--text);background:var(--panel-alt);box-shadow:inset 3px 0 var(--text)}
+#ebGearDialog .gear-row img{width:46px;height:46px;flex:none;border-radius:4px;object-fit:cover}
+#ebGearDialog .gear-row span{min-width:0;flex:1}
+#ebGearDialog b{font:600 19px/1.18 var(--rp-face,serif);display:block}
+#ebGearDialog small,#ebGearDialog .gear-muted{display:block;color:var(--muted);font:400 13px/1.42 var(--rp-ui,system-ui)}
+#ebGearDialog p{margin:0;overflow-wrap:anywhere;line-height:1.4;font-size:15px}
+#ebGearDialog .gear-issue{border-left:3px solid #b78447;background:var(--panel-alt);padding:10px 12px;overflow-wrap:anywhere}
+#ebGearDialog .gear-summary{display:grid;gap:8px}
+#ebGearDialog .gear-gem-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+#ebGearDialog input,#ebGearDialog select{width:100%;min-height:44px;min-width:0;margin-top:4px;font-size:16px}
+.gear-links{display:flex;flex-wrap:wrap;gap:6px;margin-block:6px}
+button.gear-link{margin-block:5px}
+@media(max-width:500px){
+ #ebGearDialog header,#ebGearDialog footer,#ebGearDialog .gear-body{padding:10px;gap:7px}
+ #ebGearDialog button{font-size:13px;padding:6px 9px}
+ #ebGearDialog .gear-row{gap:7px;padding:7px}
+ #ebGearDialog .gear-row img{width:36px;height:36px}
+ #ebGearDialog b{font-size:16px}
+ #ebGearDialog small{font-size:12px}
+ #ebGearDialog .gear-grid .gear-row{flex-direction:column;align-items:start}
+}
+@media(max-height:490px){#ebGearDialog[open]{max-height:97dvh}#ebGearDialog header,#ebGearDialog footer{padding:4px 10px}}
+@media print{.gear-links,.gear-link,#ebGearDialog{display:none!important}}
+
+</style>
 </head>
-<body><div class="app" id="app">
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" id="rp-artwork">
+<defs>
+<linearGradient id="rp-fadeH">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.04" stop-color="white"/>
+<stop offset=".96" stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="rp-fadeV" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset=".031" stop-color="white"/>
+<stop offset=".968" stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<mask id="rp-outerH" maskUnits="userSpaceOnUse" x="0" y="0" width="380" height="832">
+<rect x="5" width="370" height="832" fill="url(#rp-fadeH)"/>
+</mask>
+<mask id="rp-trimEdges" maskUnits="userSpaceOnUse" x="0" y="0" width="380" height="832">
+<rect width="380" height="832" fill="url(#rp-fadeV)" mask="url(#rp-outerH)"/>
+</mask>
+<image id="rp-plate0" width="1469" height="1071" href="./assets/ruestkammer/maennlich.webp"/>
+<symbol id="form-0-0" viewBox="0 0 380 832" overflow="hidden">
+<g mask="url(#rp-trimEdges)">
+<use href="#rp-plate0" transform="translate(0.4500466853407943 0) scale(0.776844070961718)"/>
+</g>
+</symbol>
+<symbol id="form-1-0" viewBox="0 0 380 832" overflow="hidden">
+<g mask="url(#rp-trimEdges)">
+<use href="#rp-plate0" transform="translate(-379.8151260504202 0) scale(0.776844070961718)"/>
+</g>
+</symbol>
+<symbol id="form-2-0" viewBox="0 0 380 832" overflow="hidden">
+<g mask="url(#rp-trimEdges)">
+<use href="#rp-plate0" transform="translate(-760.468720821662 0) scale(0.776844070961718)"/>
+</g>
+</symbol>
+<image id="rp-plate1" width="1468" height="1071" href="./assets/ruestkammer/neutral.webp"/>
+<symbol id="form-0-1" viewBox="0 0 380 832" overflow="hidden">
+<g mask="url(#rp-trimEdges)">
+<use href="#rp-plate1" transform="translate(0.4500466853407943 0) scale(0.776844070961718)"/>
+</g>
+</symbol>
+<symbol id="form-1-1" viewBox="0 0 380 832" overflow="hidden">
+<g mask="url(#rp-trimEdges)">
+<use href="#rp-plate1" transform="translate(-379.8151260504202 0) scale(0.776844070961718)"/>
+</g>
+</symbol>
+<symbol id="form-2-1" viewBox="0 0 380 832" overflow="hidden">
+<g mask="url(#rp-trimEdges)">
+<use href="#rp-plate1" transform="translate(-760.468720821662 0) scale(0.776844070961718)"/>
+</g>
+</symbol>
+<image id="rp-plate2" width="1469" height="1071" href="./assets/ruestkammer/weiblich.webp"/>
+<symbol id="form-0-2" viewBox="0 0 380 832" overflow="hidden">
+<g mask="url(#rp-trimEdges)">
+<use href="#rp-plate2" transform="translate(0.4500466853407943 0) scale(0.776844070961718)"/>
+</g>
+</symbol>
+<symbol id="form-1-2" viewBox="0 0 380 832" overflow="hidden">
+<g mask="url(#rp-trimEdges)">
+<use href="#rp-plate2" transform="translate(-379.8151260504202 0) scale(0.776844070961718)"/>
+</g>
+</symbol>
+<symbol id="form-2-2" viewBox="0 0 380 832" overflow="hidden">
+<g mask="url(#rp-trimEdges)">
+<use href="#rp-plate2" transform="translate(-760.468720821662 0) scale(0.776844070961718)"/>
+</g>
+</symbol>
+<g id="rpTargets"><g class="extras"><path class="fine" d="M287 66Q316 77 326 116M31 489Q23 511 42 542Q62 571 94 575"/><path class="line" transform="translate(309 39) scale(1.42)" d="M5 31Q3 16 18 5Q33 16 31 31M10 29Q10 19 18 13Q26 19 26 29M18 13V25"/><path class="line" transform="translate(18 560) scale(1.45)" d="M30 6Q14 6 8 18Q14 30 30 30M29 12L19 18L29 24M4 13Q1 18 4 23"/></g>
+<g class="part" data-z="Kopf"><path class="sweep" d="M189 30L191 118"/><g class="dot" transform="translate(190 35)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><path class="target" data-z="Kopf" d="M189 30L191 118"/></g>
+<g class="part" data-z="Schultern"><path class="sweep" d="M103 211L106 181L190 148L274 181L277 211"/><g class="dot" transform="translate(106 181)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><g class="dot" transform="translate(274 181)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><path class="target" data-z="Schultern" d="M103 211L106 181L190 148L274 181L277 211"/></g>
+<g class="part" data-z="Arme"><path class="sweep" d="M89 238L74 300L52 371M291 238L306 300L328 371"/><g class="dot" transform="translate(74 300)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><g class="dot" transform="translate(306 300)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><path class="target" data-z="Arme" d="M89 238L74 300L52 371M291 238L306 300L328 371"/></g>
+<g class="part" data-z="Hände"><path class="sweep" d="M48 397L41 425L41 465M332 397L339 425L339 465"/><g class="dot" transform="translate(41 425)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><g class="dot" transform="translate(339 425)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><path class="target" data-z="Hände" d="M48 397L41 425L41 465M332 397L339 425L339 465"/></g>
+<g class="part" data-z="Schild"><path class="sweep" d="M41 526L43 580"/><g class="dot" transform="translate(42 542)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><path class="target" data-z="Schild" d="M41 526L43 580"/></g>
+<g class="part" data-z="Mantel"><path class="sweep" d="M325 70L327 131"/><g class="dot" transform="translate(326 116)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><path class="target" data-z="Mantel" d="M325 70L327 131"/></g>
+<g class="part" data-z="Rumpf"><path class="sweep" d="M189 198L191 321"/><g class="dot" transform="translate(190 274)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><path class="target" data-z="Rumpf" d="M189 198L191 321"/></g>
+<g class="part" data-z="Hüfte"><path class="sweep" d="M148 377L190 376L232 377"/><g class="dot" transform="translate(190 376)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><path class="target" data-z="Hüfte" d="M148 377L190 376L232 377"/></g>
+<g class="part" data-z="Beine"><path class="sweep" d="M150 443L137 562L109 694M230 443L243 562L271 694"/><g class="dot" transform="translate(137 562)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><g class="dot" transform="translate(243 562)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><path class="target" data-z="Beine" d="M150 443L137 562L109 694M230 443L243 562L271 694"/></g>
+<g class="part" data-z="Füße"><path class="sweep" d="M107 724L106 750L78 785M273 724L274 750L302 785"/><g class="dot" transform="translate(106 750)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><g class="dot" transform="translate(274 750)"><circle class="wave" r="26"/><circle class="ring" r="13"/><circle class="seed" r="8.5"/></g><path class="target" data-z="Füße" d="M107 724L106 750L78 785M273 724L274 750L302 785"/></g>
+</g>
+</defs>
+</svg>
+<div class="app" id="app">
 <div id="updateBanner" class="update-banner hidden no-print" role="status"><strong>Eine neue Version ist verfügbar.</strong><button id="applyUpdateBtn">Jetzt aktualisieren</button></div>
-<div class="sticky-shell-v188 no-print"><header class="topbar"><div class="brand">✦ Eberos <small>v1.8.49</small></div><div class="stats"><span class="pill open-play-pill" id="openPlayBadge">Open Play · lokal</span><span class="pill" id="namePill">Unbenannt</span><span class="pill">Budget <strong id="budget">144</strong></span><span class="pill">Zusatz <strong id="bonus">0</strong></span><span class="pill">Ausgegeben <strong id="spent">0</strong></span><span class="pill" id="restPill">Rest <strong id="rest">144</strong></span><span class="pill" id="saveStatus" aria-live="polite">gespeichert</span></div><div class="toolbar"><button id="joinCampaignBtn" class="campaign-join" hidden>Kampagne beitreten</button><button id="installBtn" class="hidden">📲 App installieren</button><button id="adventureCbpBtn">＋ Abenteuer-CBP</button><button id="resetBuilderBtn" class="danger">↺ Builder zurücksetzen</button><button id="exportBtn">⇩ Export</button><button id="importBtn">⇧ Import</button><button id="pdfExportBtn">PDF exportieren</button><button id="printBtn">⎙ Drucken</button><button id="settingsBtn">⚙ Einstellungen</button></div></header>
+<div class="sticky-shell-v188 no-print"><header class="topbar"><div class="brand">✦ Eberos <small>v1.8.52</small></div><div class="stats"><span class="pill open-play-pill" id="openPlayBadge">Open Play · lokal</span><span class="pill" id="namePill">Unbenannt</span><span class="pill">Budget <strong id="budget">144</strong></span><span class="pill">Zusatz <strong id="bonus">0</strong></span><span class="pill">Ausgegeben <strong id="spent">0</strong></span><span class="pill" id="restPill">Rest <strong id="rest">144</strong></span><span class="pill" id="saveStatus" aria-live="polite">gespeichert</span></div><div class="toolbar"><button id="joinCampaignBtn" class="campaign-join" hidden>Kampagne beitreten</button><button id="installBtn" class="hidden">📲 App installieren</button><button id="adventureCbpBtn">＋ Abenteuer-CBP</button><button id="resetBuilderBtn" class="danger">↺ Builder zurücksetzen</button><button id="exportBtn">⇩ Export</button><button id="importBtn">⇧ Import</button><button id="pdfExportBtn">PDF exportieren</button><button id="printBtn">⎙ Drucken</button><button id="settingsBtn">⚙ Einstellungen</button></div></header>
 <nav class="tabs" id="mainTabs" aria-label="Hauptansichten"><button data-view="build" class="active">Charakterbau</button><button data-view="aux" data-aux-default="npc">NPC</button><button data-view="print-preview">Druckvorschau</button><button id="campaignWorkspaceTab" data-view="campaign-workspace">Kampagne</button><button id="gmWorkspaceTab" data-view="gm-workspace" hidden>Spielleitung</button><button id="addAuxTabBtn">＋ Reiter</button></nav></div>
 <h1 class="screen-title" id="documentTitle">Eberos-Charakter</h1><main class="workspace"><aside class="sidebar edit-only"><h2>Karten</h2><div class="add-list" id="addCards"></div><hr><h3>Budget</h3><label>Startbudget<select id="budgetPreset"><option value="120">Karg · 120</option><option value="144">Standard · 144</option><option value="160">Erfahren · 160</option><option value="180">Heroisch · 180</option><option value="200">Episch · 200</option></select></label><label>Eigener Wert<input id="startBudget" type="number" min="0" max="9999"></label><button id="auditBtn">✓ Abschlussprüfung</button><details class="cost-details"><summary>Kostenanalyse</summary><div id="costDetails"></div></details><hr></aside><section class="sheet" id="sheet" aria-label="Charakterkarten"></section></main><section id="campaignWorkspaceView" class="campaign-workspace-view" aria-label="Kampagne"><div class="campaign-view-head"><h1>Kampagne</h1></div><p class="notice">Dein Charakterkonzept bleibt im Open Play frei bearbeitbar. Kampagnenfunktionen benötigen ein Konto; deine lokalen Entwürfe bleiben davon unberührt.</p><dl class="campaign-entry-summary"><div><dt>Aktueller lokaler Entwurf</dt><dd data-campaign-character>Unbenannte Figur</dd></div><div><dt>Lokaler Status</dt><dd data-campaign-status>Lokaler Entwurf · noch nicht eingereicht</dd></div></dl><section class="campaign-local-characters"><h3>Lokale Figuren auf diesem Gerät</h3><p class="muted">Diese Entwürfe bleiben im Open Play. Nur eine ausdrücklich eingereichte Figur wird mit einer Kampagne verbunden.</p><ul data-local-character-list></ul><button data-create-local-character type="button">Neue lokale Figur anlegen</button></section><div class="auth-account-box"><form data-auth-form class="auth-form-grid" hidden><h3>Anmelden</h3><label class="field"><span>E-Mail-Adresse</span><input data-auth-email type="email" inputmode="email" autocomplete="email" required placeholder="name@beispiel.at"></label><label class="field"><span>Passwort</span><input data-auth-password type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label><button data-auth-submit class="primary" type="submit">Mit Passwort anmelden</button><button data-auth-reset type="button">Passwort vergessen</button></form><details data-auth-register-panel><summary>Neues Spielerkonto erstellen</summary><form data-auth-register-form class="auth-form-grid"><label class="field"><span>E-Mail-Adresse</span><input data-auth-register-email type="email" inputmode="email" autocomplete="email" required placeholder="name@beispiel.at"></label><label class="field"><span>Passwort · mindestens 8 Zeichen</span><input data-auth-register-password type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><label class="field"><span>Passwort wiederholen</span><input data-auth-register-confirm type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><button class="primary" type="submit">Konto erstellen</button></form></details><p class="muted">Bereits einmal per E-Mail-Link angemeldet? Nutze „Passwort vergessen“, um für dieses Konto ein dauerhaftes Passwort festzulegen.</p></div><section data-auth-session hidden><p>Angemeldet als <strong data-auth-user></strong></p><div class="campaign-hub"><section><h3>Meine Kampagnen</h3><ul data-campaign-list></ul><section class="campaign-player-preview" data-selected-campaign><p>Wähle eine Kampagne.</p></section><form data-invite-form><label class="field"><span>Einladungscode</span><input data-invite-code autocomplete="off" maxlength="40" placeholder="Code der Spielleitung"></label><button class="primary" type="submit">Kampagne beitreten</button></form><details data-submit-panel><summary>Aktuelle Figur prüfen und einreichen</summary><div data-submit-preview class="notice"></div><label class="campaign-check"><input data-keep-copy type="checkbox" checked> Private, unverbundene Konzeptkopie behalten</label><button data-submit-character class="primary" type="button">Diese Fassung verbindlich einreichen</button></details><h4>Meine eingereichten Figuren</h4><ul data-player-characters></ul><h4>Spielabend-CBP der ausgewählten Kampagnenfigur</h4><p data-viewed-character class="notice"></p><ul data-character-sessions></ul></section></div><details data-auth-password-panel class="auth-password-panel"><summary>Passwort festlegen oder ändern</summary><form data-auth-password-form class="auth-form-grid"><label class="field"><span>Neues Passwort · mindestens 8 Zeichen</span><input data-auth-new-password type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><label class="field"><span>Neues Passwort wiederholen</span><input data-auth-new-password-confirm type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><button class="primary" type="submit">Passwort speichern</button></form></details><button data-sign-out type="button">Abmelden</button></section><p data-auth-message class="notice" role="status">Der Kampagnenzugang wird erst jetzt vorbereitet …</p><button data-campaign-retry type="button" hidden>Erneut laden</button></section><section id="gmWorkspaceView" class="gm-workspace-view" aria-label="Spielleitung"><div class="gm-view-head"><h1>Spielleitung</h1></div><p class="notice">Jede Kampagne besitzt ihren eigenen geschützten Arbeitsbereich. Open Play und lokale Charakterentwürfe bleiben davon getrennt.</p><div class="auth-account-box"><form data-gm-auth-form class="auth-form-grid" hidden><h3>Anmelden</h3><label class="field"><span>E-Mail-Adresse</span><input data-gm-auth-email type="email" inputmode="email" autocomplete="email" required placeholder="name@beispiel.at"></label><label class="field"><span>Passwort</span><input data-gm-auth-password type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label><button class="primary" type="submit">Mit Passwort anmelden</button><button data-gm-auth-reset type="button">Passwort vergessen</button></form><details data-gm-auth-register-panel><summary>Neues Konto erstellen</summary><form data-gm-auth-register-form class="auth-form-grid"><label class="field"><span>E-Mail-Adresse</span><input data-gm-auth-register-email type="email" inputmode="email" autocomplete="email" required placeholder="name@beispiel.at"></label><label class="field"><span>Passwort · mindestens 8 Zeichen</span><input data-gm-auth-register-password type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><label class="field"><span>Passwort wiederholen</span><input data-gm-auth-register-confirm type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><button class="primary" type="submit">Konto erstellen</button></form></details><p class="muted">Bestehende Link-Konten können über „Passwort vergessen“ ein dauerhaftes Passwort erhalten.</p></div><section data-gm-session hidden><div class="gm-session-head"><p>Angemeldet als <strong data-gm-auth-user></strong></p><button data-gm-sign-out type="button">Abmelden</button></div><details data-gm-auth-password-panel class="auth-password-panel"><summary>Passwort festlegen oder ändern</summary><form data-gm-auth-password-form class="auth-form-grid"><label class="field"><span>Neues Passwort · mindestens 8 Zeichen</span><input data-gm-auth-new-password type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><label class="field"><span>Neues Passwort wiederholen</span><input data-gm-auth-new-password-confirm type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><button class="primary" type="submit">Passwort speichern</button></form></details><details class="gm-create-box"><summary>Neue Kampagne anlegen</summary><form data-gm-campaign-create><label class="field"><span>Welt</span><select data-gm-world-select></select></label><label class="field" data-gm-new-world><span>Name der neuen Welt</span><input data-gm-world-name maxlength="120" placeholder="Eberos"></label><label class="field"><span>Kampagnenname</span><input data-gm-campaign-name required maxlength="120"></label><label class="field"><span>Kurzbeschreibung</span><textarea data-gm-campaign-summary maxlength="4000"></textarea></label><fieldset><legend>Kampagnenstart · erforderlich</legend><label class="field"><span>Jahr</span><input data-gm-create-start-year type="number" min="1" max="2778" required></label><label class="field"><span>Jahreszeit</span><select data-gm-create-start-season required><option value="Frühling">Frühling</option><option value="Sommer">Sommer</option><option value="Herbst">Herbst</option><option value="Winter">Winter</option></select></label><label class="field"><span>Tag der Jahreszeit · 1 bis 90</span><input data-gm-create-start-day type="number" min="1" max="90" required></label><p class="notice" data-gm-create-start-preview>Bitte den Kampagnenstart vollständig angeben.</p></fieldset><button class="primary" type="submit">Kampagne mit diesem Start anlegen</button></form></details><section class="gm-campaign-switcher" aria-label="Kampagne auswählen"><label class="field"><span>Kampagne auswählen</span><select data-gm-campaign-select><option value="">Kampagnen werden geladen …</option></select></label><nav class="gm-campaign-tabs" data-gm-campaign-tabs aria-label="Verwaltete Kampagnen"></nav></section><section data-gm-workspace hidden><nav class="gm-section-tabs" aria-label="Bereiche der gewählten Kampagne"><button class="active" data-gm-view="overview" type="button">Übersicht</button><button data-gm-view="live" type="button">Live-Modus</button><button data-gm-view="campaign" type="button">Kampagne</button><button data-gm-view="characters" type="button">Gruppe & Charaktere</button><button data-gm-view="sessions" type="button">Spielabende & CBP</button><button data-gm-view="beings" type="button">Wesen</button><button data-gm-view="relationships" type="button">Beziehungen, Ruf & Verfolgung</button><button data-gm-view="places" type="button">Orte</button><button data-gm-view="events" type="button">Ereignisse</button><button data-gm-view="time" type="button">Zeit, Wetter & Astronomie</button></nav><div class="gm-panel" data-gm-panel="overview"><h3>Übersicht</h3><div data-gm-overview></div><h4>Handlungsfäden</h4><ul data-gm-threads></ul><form data-gm-thread-form><input data-gm-thread-title required maxlength="160" placeholder="Neuer Handlungsfaden"><textarea data-gm-thread-details maxlength="20000" placeholder="Details"></textarea><label class="campaign-check"><input data-gm-thread-visible type="checkbox" checked> Für Spieler sichtbar</label><button type="submit">Handlungsfaden speichern</button></form></div><div class="gm-panel gm-live-panel" data-gm-panel="live" hidden><h3>Live-Modus</h3><p class="notice">Der reduzierte Spieltisch wird beim Öffnen sicher geladen.</p></div><div class="gm-panel" data-gm-panel="campaign" hidden><h3>So sehen Spieler diese Kampagne</h3><article class="gm-player-preview" data-gm-player-preview><h4 data-gm-player-name>Unbenannte Kampagne</h4><p data-gm-player-summary>Keine öffentliche Kurzbeschreibung.</p><dl><dt>Kampagnentag</dt><dd data-gm-player-day>1</dd></dl><h5>Hinweise für Spieler</h5><p data-gm-player-notes>Keine Hinweise veröffentlicht.</p><p class="muted">Geheime Spielleitungsnotizen erscheinen in dieser Vorschau absichtlich nicht.</p></article><h3>Kampagne bearbeiten</h3><form data-gm-campaign-edit><label class="field"><span>Name</span><input data-gm-edit-name required maxlength="120"></label><label class="field"><span>Öffentliche Kurzbeschreibung</span><textarea data-gm-edit-summary maxlength="4000"></textarea></label><label class="field"><span>Hinweise für Spieler</span><textarea data-gm-edit-player-notes maxlength="20000"></textarea></label><label class="field"><span>Geheime Spielleitungsnotizen</span><textarea data-gm-edit-notes maxlength="100000"></textarea></label><label class="field"><span>Aktueller Kampagnentag · nur lesbar</span><input data-gm-edit-day data-gm-permanent-disabled="true" type="number" min="1" max="1000000" required readonly disabled></label><p class="muted">Zeitänderungen werden ausschließlich unter Zeit, Wetter & Astronomie fortgeschrieben und protokolliert.</p><button class="primary" type="submit">Kampagne speichern</button></form></div><div class="gm-panel" data-gm-panel="characters" hidden><h3>Gruppe & Charaktere</h3><button data-gm-create-invite type="button">Einladungscode erzeugen</button><output data-gm-invite-output></output><h4>Verbundene Figuren</h4><ul data-gm-characters></ul><h4>Offene Figurenprüfungen</h4><ul data-gm-pending></ul></div><div class="gm-panel" data-gm-panel="sessions" hidden><h3>Spielabende & CBP</h3><form data-gm-session-form><label class="field"><span>Titel</span><input data-gm-session-title required maxlength="160"></label><label class="field"><span>Datum</span><input data-gm-session-date type="date"></label><label class="field"><span>Status</span><select data-gm-session-status><option value="planned">Geplant</option><option value="open">CBP-Abholung geöffnet</option><option value="completed">Abgeschlossen</option><option value="closed">Geschlossen</option></select></label><label class="field"><span>Dokumentation</span><select data-gm-session-depth><option value="short">Kurz</option><option value="normal">Normal</option><option value="chronicle">Chronik</option></select></label><label class="field"><span>CBP pro berechtigter Figur</span><input data-gm-session-cbp type="number" min="0" max="999" value="0"></label><label class="field"><span>Öffentliche Zusammenfassung</span><textarea data-gm-session-summary maxlength="50000"></textarea></label><label class="field"><span>Geheime Spielleitungsnotizen</span><textarea data-gm-session-notes maxlength="100000"></textarea></label><label class="campaign-check"><input data-gm-session-visible type="checkbox" checked> Für Spieler sichtbar</label><label class="campaign-check"><input data-gm-session-cross type="checkbox"> Verdeckte Folge für andere Kampagnen derselben Welt vormerken</label><label class="field"><span>Verdeckte Auswirkung</span><textarea data-gm-session-impact maxlength="20000" placeholder="Nur die betroffenen Spielleitungen sehen diese Vormerkung."></textarea></label><button class="primary" type="submit">Spielabend speichern</button></form><h4>Gespeicherte Spielabende</h4><ul data-gm-sessions></ul></div><div class="gm-panel" data-gm-panel="beings" hidden><h3>Wesen</h3><p class="notice">Wesen dieser Welt und kampagnenspezifische Spielerfreigaben werden beim Öffnen dieses Bereichs geladen.</p></div><div class="gm-panel" data-gm-panel="relationships" hidden><h3>Beziehungen, Ruf & Verfolgung</h3><p class="notice">Gerichtete Beziehungen, örtlicher und institutioneller Ruf, Steckbriefe, Verfolger und Nachteilsfolgen werden beim Öffnen sicher geladen.</p></div><div class="gm-panel" data-gm-panel="places" hidden><h3>Orte</h3><p class="notice">Hierarchische Orte, zeitgültige Zustände und ausdrücklich freigegebenes Spielerwissen werden beim Öffnen sicher geladen.</p></div><div class="gm-panel" data-gm-panel="events" hidden><h3>Ereignisse</h3><h4>Verdeckte Folgen aus anderen Kampagnen</h4><ul data-gm-impacts></ul></div><div class="gm-panel" data-gm-panel="time" hidden><h3>Zeit & Wetter</h3><p class="notice">Kalender, bewusster Zeitfortschritt, manuell gezogene Wetterkarten und Astronomiewissen werden beim Öffnen sicher geladen.</p></div></section></section><p class="notice" data-gm-message role="status">Die Spielleitung wird erst nach dieser bewussten Aktion geladen …</p><button data-gm-retry type="button" hidden>Erneut laden</button></section></div>
 <input type="file" id="fileInput" accept="application/json" hidden><div id="errorBox" class="errorbox hidden" role="alert"></div>
@@ -215,7 +749,7 @@ html[data-theme="Sternenarchiv"],html[data-theme="Blutmond"],html[data-theme="Ma
 <dialog id="adventureCbpDialog"><div class="dialog-head"><h2>Abenteuer-CBP gutschreiben</h2><button data-close>✕</button></div><p class="notice">Die Gutschrift erhöht dauerhaft das verfügbare Gesamtbudget und bleibt mit Datum und Anlass nachvollziehbar.</p><div class="settings-grid"><label>Erhaltene CBP<input id="adventureCbpAmount" type="number" min="1" max="999" value="1"></label><label>Anlass<input id="adventureCbpLabel" placeholder="z. B. Die Nebelburg"></label></div><button id="grantAdventureCbp" class="primary">CBP gutschreiben</button><h3>Bisherige Gutschriften</h3><div id="adventureCbpList"></div></dialog>
 
 <button id="testsBtn" type="button" hidden aria-hidden="true" tabindex="-1"></button>
-<script src="./data/eberos-bootstrap-v1.8.49.js?v=1.8.49-symbolgroessen-1"></script>
+<script src="./data/eberos-bootstrap-v1.8.52.js?v=1.8.52-ruestkammer-1"></script>
 <script>
 'use strict';
 /* 1. Konstanten und Seed-Daten */
@@ -326,7 +860,7 @@ function updateAttributeCards(owner, cards) {
   return true;
 }
 
-const APP_VERSION='1.8.49',SCHEMA_VERSION=46,RULES_VERSION=22,STORE='eberos.builder.v1';
+const APP_VERSION='1.8.52',SCHEMA_VERSION=46,RULES_VERSION=22,STORE='eberos.builder.v1';
 const LOCAL_DRAFT_REPOSITORY=new window.EberosOpenPlayCore.LocalDraftRepository({storage:localStorage,key:STORE});
 function isStorageQuotaError(error){return error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED'||error?.code===22||error?.code===1014||/quota/i.test(String(error?.message||''))}
 function compactLegacyMigrationBackups({keep=1}={}){const prefix=STORE+'.backup.',keys=[];for(let index=0;index<localStorage.length;index++){const key=localStorage.key(index);if(key?.startsWith(prefix))keys.push(key)}keys.sort((left,right)=>{const leftStamp=Number(left.split('.').at(-1))||0,rightStamp=Number(right.split('.').at(-1))||0;return leftStamp-rightStamp||left.localeCompare(right)});const removable=keys.slice(0,Math.max(0,keys.length-Math.max(0,keep)));for(const key of removable)localStorage.removeItem(key);return removable.length}
@@ -896,7 +1430,7 @@ auxChargedCost=function(e){const base=e.accounting?.active!==false&&e.accounting
 auxBudgetSummary=function(e){const total=Math.max(0,+e.ownBudget||0)+(e.budgetAdjustments||[]).reduce((s,x)=>s+(+x.amount||0),0),base=e.accounting?.mode==='own-budget'?auxBaseComparisonV173(e):0,spent=base+ownerEmbeddedOwnV173(e);return{total,spent,rest:total-spent}};
 costs=function(c){ensureUniversalOwnerV173(c);const attributes=Object.values(c.attributes||{}).reduce((s,v)=>s+attributeCost(+v||1),0),counters=Object.values(c.counters||{}).reduce((s,v)=>s+counterCost(+v.max||2),0),skills=Object.values(c.skills||{}).reduce((s,v)=>s+skillCost(+v.level||0),0),manual=[...(c.possessions||[]),...(c.contacts||[]),...(c.advantages||[])].filter(x=>x.active!==false).reduce((s,x)=>s+Math.max(0,+x.cost||0)*Math.max(1,+x.qty||1),0),embedded=ownerEmbeddedChargedV173(c),aux=(c.auxiliaryTabs||[]).reduce((s,e)=>s+auxChargedCost(e),0),items=[...(c.equipment||[]),...(c.weapons||[]),...(c.armor||[]),...(c.rations||[])].filter(x=>x.active!==false).reduce((s,x)=>s+itemCbpValue(x),0),bonus=(c.disadvantages||[]).filter(x=>x.active!==false).reduce((s,x)=>s+(+x.bonus||0),0),adjust=(c.manualCbpAdjustments||[]).reduce((s,x)=>s+(+x.amount||0),0),origin=manual+embedded+aux,spent=attributes+counters+skills+origin+items,total=+c.startBudget+bonus+adjust;return{Grundwerte:attributes,Counter:counters,Fähigkeiten:skills,Herkunft:origin,Items:items,Vorteile:0,Nachteile:bonus,Korrekturen:adjust,'Eigene Reiterbudgets':(c.auxiliaryTabs||[]).reduce((s,e)=>s+ownerEmbeddedOwnV173(e)+(e.accounting?.mode==='own-budget'?auxBaseComparisonV173(e):0),0),'Kostenlos erhalten':(c.auxiliaryTabs||[]).filter(e=>e.accounting?.mode==='free').reduce((s,e)=>s+auxDisplayCost(e),0),'Nur dokumentiert':(c.auxiliaryTabs||[]).filter(e=>e.accounting?.mode==='informational').reduce((s,e)=>s+auxDisplayCost(e),0),spent,total,rest:total-spent}};
 
-function saveOwnerV173(owner,rerender=false){ch().updatedAt=new Date().toISOString();save();renderStatus();renderCosts();if(rerender)renderCards()}
+function saveOwnerV173(owner,rerender=false){ch().updatedAt=new Date().toISOString();const ok=save();renderStatus();renderCosts();if(rerender)renderCards();return ok}
 function autoGrowV173(textarea){textarea.classList.add('auto-grow');const resize=()=>{textarea.style.height='auto';textarea.style.height=Math.max(56,textarea.scrollHeight+2)+'px'};textarea.addEventListener('input',resize);requestAnimationFrame(resize);return textarea}
 function variableTextV173(value,placeholder,onchange){const t=autoGrowV173(el('textarea',{placeholder}));t.value=value??'';t.oninput=e=>{onchange(e.target.value);t.style.height='auto';t.style.height=Math.max(56,t.scrollHeight+2)+'px'};return t}
 function renderEntryAccountingV173(entry,owner,costFn){entry.accounting=entry.accounting||{mode:'inherit'};const box=el('div',{class:'accounting-panel'}),select=el('select');select.append(el('option',{value:'inherit',text:`Reiterstandard (${ACCOUNTING_MODES[owner===ch()?'character':owner.accounting?.mode||'free']})`}));Object.entries(ACCOUNTING_MODES).forEach(([k,v])=>select.append(el('option',{value:k,text:v})));select.value=entry.accounting.mode||'inherit';select.onchange=e=>{entry.accounting.mode=e.target.value;saveOwnerV173(owner,true)};const cost=Math.max(0,+costFn()||0),charged=chargedEntryCostV173(entry,owner,cost);box.append(el('label',{class:'field'},[el('span',{text:'CBP-Abrechnung'}),select]),el('div',{class:'cost-breakdown'},[el('span',{text:`Vergleichswert ${cost} CBP`}),el('span',{text:`Charakterabzug ${charged} CBP`})]));return box}
@@ -951,7 +1485,7 @@ function refreshStandardArt(item,catalog,raw){
 function itemCatalogFields(catalog,raw){
   return catalog?refreshStandardArt({...catalog,...raw},catalog,raw):raw;
 }
-function normalizeItemV174(raw={}){const catalog=raw.catalogId?ITEM_CATALOG_V174.find(x=>x.id===raw.catalogId):legacyInventoryMatch(raw.name),source=itemCatalogFields(catalog,raw),quantity=Math.max(0,finiteOrNullV174(source.quantity??source.qty)??1),loadState=LOAD_STATES_V174[source.loadState]?source.loadState:'carried';return{...source,id:source.id&&!catalog?source.id:source.instanceId||uid(),instanceId:source.instanceId||uid(),catalogId:source.catalogId||catalog?.id||'',name:source.name||catalog?.name||'',itemType:source.itemType||catalog?.itemType||'gear',category:source.category||catalog?.category||'',subcategory:source.subcategory||catalog?.subcategory||'',description:source.description||catalog?.description||'',quantity,qty:quantity,weightKg:finiteOrNullV174(source.weightKg??catalog?.weightKg),valueCopper:Math.max(0,finiteOrNullV174(source.valueCopper??catalog?.valueCopper)??0),cbpCost:Math.max(0,finiteOrNullV174(source.cbpCost??source.cbp??catalog?.cbpCost)??0),cbp:Math.max(0,finiteOrNullV174(source.cbpCost??source.cbp??catalog?.cbpCost)??0),minStrength:Math.max(0,finiteOrNullV174(source.minStrength??catalog?.minStrength)??0),loadState,equippedQuantity:Math.max(0,Math.min(quantity,finiteOrNullV174(source.equippedQuantity)??(loadState==='equipped'?quantity:0))),active:source.active!==false,storageLocation:source.storageLocation||'',notes:source.notes||''}}
+function normalizeItemV174(raw={}){if(!raw.instanceId&&raw.id&&(raw.id!==raw.catalogId)&&!ITEM_CATALOG_V174.some(t=>t.id===raw.id))raw={...raw,instanceId:raw.id};const catalog=raw.catalogId?ITEM_CATALOG_V174.find(x=>x.id===raw.catalogId):legacyInventoryMatch(raw.name),source=itemCatalogFields(catalog,raw),quantity=Math.max(0,finiteOrNullV174(source.quantity??source.qty)??1),loadState=LOAD_STATES_V174[source.loadState]?source.loadState:'carried';return{...source,id:source.id&&!catalog?source.id:source.instanceId||uid(),instanceId:source.instanceId||uid(),catalogId:source.catalogId||catalog?.id||'',name:source.name||catalog?.name||'',itemType:source.itemType||catalog?.itemType||'gear',category:source.category||catalog?.category||'',subcategory:source.subcategory||catalog?.subcategory||'',description:source.description||catalog?.description||'',quantity,qty:quantity,weightKg:finiteOrNullV174(source.weightKg??catalog?.weightKg),valueCopper:Math.max(0,finiteOrNullV174(source.valueCopper??catalog?.valueCopper)??0),cbpCost:Math.max(0,finiteOrNullV174(source.cbpCost??source.cbp??catalog?.cbpCost)??0),cbp:Math.max(0,finiteOrNullV174(source.cbpCost??source.cbp??catalog?.cbpCost)??0),minStrength:Math.max(0,finiteOrNullV174(source.minStrength??catalog?.minStrength)??0),loadState,equippedQuantity:Math.max(0,Math.min(quantity,finiteOrNullV174(source.equippedQuantity)??(loadState==='equipped'?quantity:0))),active:source.active!==false,storageLocation:source.storageLocation||'',notes:source.notes||''}}
 function addCatalogItemV174(owner,catalog){owner.equipment=Array.isArray(owner.equipment)?owner.equipment:[];owner.equipment.push(normalizeItemV174({...catalog,id:undefined,instanceId:uid(),catalogId:catalog.id,loadState:'carried',quantity:1,active:true}));saveOwnerV173(owner,true)}
 function ensureOwnerV174(owner,addCard=true){ensureUniversalOwnerV173(owner);if(!owner.v174ItemsMigrated){const combined=[...(owner.equipment||[]),...(owner.weapons||[]),...(owner.armor||[])];owner.equipment=combined.map(normalizeItemV174);owner.weapons=[];owner.armor=[];owner.v174ItemsMigrated=true}if(addCard&&owner.type!=='possession'&&Array.isArray(owner.attributes)&&false){}if(addCard&&owner.type!=='possession'&&owner.attributes&&Array.isArray(owner.layout)&&!owner.layout.some(x=>x.type==='encumbrance'))owner.layout.push(cardObject('encumbrance',owner.layout.length,6));return owner}
 function ensureStateV174(data,log=true){if(data.v174MigrationDone)return data;const changes=[];for(const c of data.characters||[]){ensureOwnerV174(c,true);for(const e of c.auxiliaryTabs||[])ensureOwnerV174(e,e.type!=='possession')}data.appVersion=APP_VERSION;data.schemaVersion=SCHEMA_VERSION;data.v174MigrationDone=true;if(log){data.migrationLog=Array.isArray(data.migrationLog)?data.migrationLog:[];data.migrationLog.push({from:11,to:12,at:new Date().toISOString(),changes:['Gegenstände auf Gewichtsmodell v1.7.4 migriert','Tragekapazitätskarten für Charaktere, NPCs und Vertraute ergänzt']})}return data}
@@ -2491,7 +3025,7 @@ let installPrompt=null;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installBtn.classList.remove('hidden')});
 installBtn.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.classList.add('hidden')}else{alert('iPhone/iPad: In Safari auf „Teilen“ und anschließend „Zum Home-Bildschirm“ tippen.') }});
 window.addEventListener('appinstalled',()=>installBtn.classList.add('hidden'));
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',async()=>{try{const hadController=!!navigator.serviceWorker.controller,registration=await navigator.serviceWorker.register('./service-worker.js?v=1.8.49-symbolgroessen-1',{updateViaCache:'none'});let refreshing=false,updateRequested=false;const showUpdate=worker=>{if(!worker)return;document.body.append(updateBanner);updateBanner.classList.remove('hidden');applyUpdateBtn.onclick=()=>{updateRequested=true;applyUpdateBtn.disabled=true;applyUpdateBtn.textContent='Aktualisierung läuft…';worker.postMessage({type:'SKIP_WAITING'})}};if(registration.waiting)showUpdate(registration.waiting);registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&hadController)showUpdate(worker)})});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||!hadController||!updateRequested)return;refreshing=true;location.reload()});}catch(e){showError('Offline-Modus konnte nicht aktiviert werden: '+e.message)}});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',async()=>{try{const hadController=!!navigator.serviceWorker.controller,registration=await navigator.serviceWorker.register('./service-worker.js?v=1.8.52-ruestkammer-1',{updateViaCache:'none'});let refreshing=false,updateRequested=false;const showUpdate=worker=>{if(!worker)return;document.body.append(updateBanner);updateBanner.classList.remove('hidden');applyUpdateBtn.onclick=()=>{updateRequested=true;applyUpdateBtn.disabled=true;applyUpdateBtn.textContent='Aktualisierung läuft…';worker.postMessage({type:'SKIP_WAITING'})}};if(registration.waiting)showUpdate(registration.waiting);registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&hadController)showUpdate(worker)})});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing||!hadController||!updateRequested)return;refreshing=true;location.reload()});}catch(e){showError('Offline-Modus konnte nicht aktiviert werden: '+e.message)}});
 </script>
-<script src="./data/eberos-runtime-v1.8.49.js?v=1.8.49-symbolgroessen-1"></script>
+<script src="./data/eberos-runtime-v1.8.52.js?v=1.8.52-ruestkammer-1"></script>
 </body></html>
