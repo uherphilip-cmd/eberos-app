@@ -2,7 +2,11 @@
 (() => {
   'use strict';
   const M = window.EbGearModel;
-  const styles = ['Waldkrone','Finsternis','Sternenarchiv'];
+  // applyTheme löst auch abweichende Seitenthemen der Zusatzblätter auf.
+  function pageTheme(){
+    const name=document.documentElement.dataset.theme||state.settings.theme;
+    return Object.hasOwn(THEMES,name)?name:'Waldkrone';
+  }
   const forms = ['Männlich','Geschlechtsneutral','Weiblich'];
   const current = () => window.ebGearPlayOwner();
   const byId = (o,k) => (o.equipment||[]).find(i=>M.id(i)===k);
@@ -58,7 +62,7 @@
     const set=active ? active.name+(M.matches(owner,active.entries)?'':' *') : 'Eigene';
     const stats=combatEquipmentSummaryV174(owner);
     const kg=(owner.equipment||[]).reduce((sum,i)=>sum+equippedQuantityV174(i)*(Number(i.weightKg)||0),0);
-    return {...c,set,styleName:styles[c.style],formName:forms[c.form],
+    return {...c,set,styleName:pageTheme(),formName:forms[c.form],
       stats:{p:stats.protection,b:stats.blockBonus,kg},problems:[...problems],
       zones:M.zones.map(key=>({key,items:all.get(key)})),gems:c.gems.map(g=>({...g,items:all.get(g.id)}))};
   }
@@ -101,8 +105,7 @@
   }
   function commit(owner,mutate,{cosmetic=false}={}){
     checkOwner(owner);
-    const snapshot=structuredClone(owner),time=ch().updatedAt,settings=state.settings;
-    const theme=settings.theme,colors=settings.colors;
+    const snapshot=structuredClone(owner),time=ch().updatedAt;
     try{
       mutate();
       const ok=cosmetic?save():saveOwnerV173(owner,false);
@@ -110,22 +113,19 @@
     }catch(error){
       for(const k of Object.keys(owner))if(!(k in snapshot))delete owner[k];
       Object.assign(owner,snapshot);ch().updatedAt=time;
-      settings.theme=theme;settings.colors=colors;
       throw error;
     }
   }
   function cosmetic(o,trigger,change){
     if(!trigger?.isConnected||current()!==o)return;
-    try{commit(o,change,{cosmetic:true});applyTheme()}
+    try{commit(o,change,{cosmetic:true})}
     catch(e){showError(e.message)}
     restore(trigger);
   }
-  function setLook(owner,{style,form,colors},button){
+  function setLook(owner,{form},button){
+    if(!Number.isInteger(form)||!forms[form])return;
     cosmetic(owner,button,()=>{
-      owner.wardrobe={...M.config(owner),style,form,colors};
-      if(colors&&styles[style]!==state.settings.theme){
-        state.settings.theme=styles[style];state.settings.colors={};
-      }
+      owner.wardrobe={...M.config(owner),form};
     });
   }
   function setPortrait(o,pics,button){cosmetic(o,button,()=>{o.portrait=pics})}
@@ -438,6 +438,6 @@
     else room();
     d.showModal();
   }
-  window.EbGear=Object.freeze({view,open,setLook,setPortrait,bind,inventoryLink});
+  window.EbGear=Object.freeze({view,pageTheme,open,setLook,setPortrait,bind,inventoryLink});
 })();
 

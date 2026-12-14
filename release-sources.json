@@ -1,46 +1,32 @@
 {
-  "version": "1.8.52",
-  "base": "1.8.51",
+  "version": "1.8.53",
+  "base": "1.8.52",
   "ancestor": "1.8.25-runtime-konsolidiert-r2",
   "rules": 22,
   "bundles": [
     {
-      "url": "./data/eberos-bootstrap-v1.8.52.js?v=1.8.52-ruestkammer-1",
+      "url": "./data/eberos-bootstrap-v1.8.53.js?v=1.8.53-themenfiguren-1",
       "sha256": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5"
     },
     {
-      "url": "./data/eberos-runtime-v1.8.52.js?v=1.8.52-ruestkammer-1",
-      "sha256": "52213d01a6cf6fd5c0ff70bf60e6461e1f731803a213b899de0f1bab0ceceddd"
+      "url": "./data/eberos-runtime-v1.8.53.js?v=1.8.53-themenfiguren-1",
+      "sha256": "71e12907abbdb9fcde1e16c036b1a733e800f8f9895dcb1e0d1591cebe9f4cc9"
     }
   ],
   "sourceSha256": {
-    "release-sources.json": "1172f1c39a7fde7d785ccf7097a0a2a1d1c13f28db3b62baa4889ca84c559470",
-    "index.html": "5be73a16d720e288727d348dc81ab30ccca3ac1d10f92c9aabebc2d513f33582",
-    "eberos-charakter-builder.html": "5be73a16d720e288727d348dc81ab30ccca3ac1d10f92c9aabebc2d513f33582",
-    "assets/symbole/counter-luck-eberos-v2.png": "db76d8e617a8e809438297fc58269999c37e46b6ebef8df50fa4bc8c7006186e",
-    "data/eberos-spiel-charakter.js": "6c085742077def8361248c0c9845d11d8133a4de9e4b2bcc77baeb6af9028781",
-    "data/eberos-startup-v1.8.27.js": "40008e664b8de61b81916448ea4d10983845e1a51d4fae7011ab0fae62260dd7",
-    "data/eberos-bootstrap-v1.8.51.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
-    "data/eberos-runtime-v1.8.51.js": "174812e5febd65ba8827def8a420f2501a505651e08c2877b80cd1089c856b75",
-    "manifest.webmanifest": "c7fa404307fe660471a94f44f87acd5b6847c0c6a0cefdeda5f78ea29423d657",
-    "service-worker.js": "1046de388c8a08c58a6ee60468a1f3e6da05ea7b3771df77f66e3aa57d652192",
-    "Start-Eberos-PWA.ps1": "1adf71cffd30e9c5d1da14e95b6e7d92a3927b9b8e6a2135812ab6dbd876ae82",
-    "eberos-local-server.cjs": "b57db77be346682907fe2b00c02956017f3f7c62025fafc87003912375c6bb1e",
-    "data/eberos-v1.8.27.js": "151d97b1b9cbe44478362f81aa5d9f88ec62ccf43fd48cce9df4cdfea023f954"
-  },
-  "generatedSha256": {
+    "release-sources.json": "c615297f533dab637d942bd22b755472bffebb821fc9e4c0700d5e70addac0c9",
+    "index.html": "9365e66266cf07e20614b1ec2c16db308d6d768988660dd37ee215cf3dd6e7fe",
+    "eberos-charakter-builder.html": "9365e66266cf07e20614b1ec2c16db308d6d768988660dd37ee215cf3dd6e7fe",
     "assets/symbole/counter-luck-eberos-v2.png": "db76d8e617a8e809438297fc58269999c37e46b6ebef8df50fa4bc8c7006186e",
     "assets/ruestkammer/maennlich.webp": "4de26c705859aefd9aca49dabc1cdf706e35010674ba444ae2fe4f496e19b7d9",
     "assets/ruestkammer/neutral.webp": "8771bf49ca64ae7676847243a31a568435bd35535f0152af034b42454f11a6e5",
     "assets/ruestkammer/weiblich.webp": "4fc4658190f75f3e95eeecf41664dafac28870b53819ef9e4edd998a44c48c00",
-    "index.html": "9365e66266cf07e20614b1ec2c16db308d6d768988660dd37ee215cf3dd6e7fe",
-    "eberos-charakter-builder.html": "9365e66266cf07e20614b1ec2c16db308d6d768988660dd37ee215cf3dd6e7fe",
-    "data/eberos-spiel-charakter.js": "0a3cb0f61a7fcfaf6b0fdb917f5057d276bcf8ed09bb6183afa5a8356b6e1435",
     "data/eberos-ruestkammer-model.js": "af6e881a972cba1c81ac4118e512531315331f89a4c432d9323e5e2caf5422ba",
     "data/eberos-ruestkammer-ui.js": "00717a8504459059fa36a6f87945ca2da8164a9f1896117fb7cedcc896b80621",
     "data/eberos-ruestkammer.js": "6627681770ef6fde102d388bee7a4237ee8266775b3c65e5a66b42cbd447660b",
-    "data/eberos-bootstrap-v1.8.52.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
+    "data/eberos-spiel-charakter.js": "0a3cb0f61a7fcfaf6b0fdb917f5057d276bcf8ed09bb6183afa5a8356b6e1435",
     "data/eberos-startup-v1.8.27.js": "6722f1bde875e4ead9f7b19264ef9ebb90350af7a2d60a9457fd52652396f377",
+    "data/eberos-bootstrap-v1.8.52.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
     "data/eberos-runtime-v1.8.52.js": "52213d01a6cf6fd5c0ff70bf60e6461e1f731803a213b899de0f1bab0ceceddd",
     "manifest.webmanifest": "5440a887e448d4f588e6e24ec539403dfef658e2ba5af45d6ba271fed4a7eac9",
     "service-worker.js": "d838469a5999ffe44bfecbeb4ceb7fc8e49dac15a3fe3caa06f717de2726adf6",
@@ -48,25 +34,40 @@
     "eberos-local-server.cjs": "61f619a422bfe541f1ec9d09599808eb9ac3cbeda23de8fec9bc5f576ffcccbf",
     "data/eberos-v1.8.27.js": "886c35d751b40c9c132a6fec7097aa217fc98c1921010c69e14565a50c14498a"
   },
-  "buildInputs": {
-    "scripts/build-v1852-ruestkammer.mjs": "2162b88a45a259079141a76379fe358f0721f00eea9f7f622a28e49ef1ced635",
-    "scripts/patch-ruestkammer.mjs": "4b047a5a90a329d2b6bb8223db8a526e4bf05e848826e456086e1cddd9804849",
-    "scripts/test-standard.mjs": "269392b2c4b38d34d399d9ebd244d304e445b6d2c267ffa426acebbac906f6a3",
-    "scripts/test-ruestkammer.mjs": "b3b82f300ee2d599529ff0364aa8edf3cc7409e5cca22d0fe09851c4c4f61362",
-    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-luck-eberos-v2.png": "86c1e58e663f3fd732c9337b0b8f26df2c0851a75add6b25a144afc2a2f1a4e5",
-    "scripts/eberos-ruestkammer-art.svg": "d1bd25a6cdae8f969eace9b96afddca3d282c55fea226f6f0178e0b1c1af453e",
-    "scripts/eberos-ruestkammer.css": "2fedf55eabbe1734bac55c1e818750c64837ddf0f5d8b50eecb8de701afc7a5a",
-    "scripts/eberos-ruestkammer-dialog.css": "9263ca2622dc78380bae26402be4674af007d799b059047914ed7570ee8f61dc",
+  "generatedSha256": {
+    "assets/symbole/counter-luck-eberos-v2.png": "db76d8e617a8e809438297fc58269999c37e46b6ebef8df50fa4bc8c7006186e",
     "assets/ruestkammer/maennlich.webp": "4de26c705859aefd9aca49dabc1cdf706e35010674ba444ae2fe4f496e19b7d9",
     "assets/ruestkammer/neutral.webp": "8771bf49ca64ae7676847243a31a568435bd35535f0152af034b42454f11a6e5",
     "assets/ruestkammer/weiblich.webp": "4fc4658190f75f3e95eeecf41664dafac28870b53819ef9e4edd998a44c48c00",
-    "scripts/eberos-ruestkammer-model.js": "af6e881a972cba1c81ac4118e512531315331f89a4c432d9323e5e2caf5422ba",
-    "scripts/eberos-ruestkammer-ui.js": "00717a8504459059fa36a6f87945ca2da8164a9f1896117fb7cedcc896b80621",
-    "scripts/eberos-ruestkammer.js": "6627681770ef6fde102d388bee7a4237ee8266775b3c65e5a66b42cbd447660b"
+    "index.html": "3f04bed75d04ef6e8644b6f072bb9d0d0b311c0805a0dae7d59ef4b2e57051cc",
+    "eberos-charakter-builder.html": "3f04bed75d04ef6e8644b6f072bb9d0d0b311c0805a0dae7d59ef4b2e57051cc",
+    "data/eberos-ruestkammer-model.js": "f9998d75c995268a483b63a8b82d6c57fa3c917228ee5b3ef41e2664fb6eb952",
+    "data/eberos-ruestkammer-ui.js": "b1cde79c4477f22db6da92eb3df611af945d0b5f91b44802935dfb161f25d571",
+    "data/eberos-ruestkammer.js": "6f61daab065d2b5e0434de1a55409ed49820f2a1d2ef7c8846bf377669ba0a3a",
+    "data/eberos-startup-v1.8.27.js": "c68cb801bad24a826a6e4b0e38386e7ed3a6606d4b07e0399eb0120a42247ef6",
+    "data/eberos-bootstrap-v1.8.53.js": "987fc3128c291ee5083edf23d2c436da55404b1e7fd3ec7dde6649eb2822ffa5",
+    "data/eberos-runtime-v1.8.53.js": "71e12907abbdb9fcde1e16c036b1a733e800f8f9895dcb1e0d1591cebe9f4cc9",
+    "manifest.webmanifest": "0ec601cdcd3ab169fd2332d8859084a3ad9eba2632db487749fc968cac98715c",
+    "service-worker.js": "bb5f2d13320c6bea24164a1ee141c2edbb3ab5fd0453d32cccf66db5326d9f76",
+    "Start-Eberos-PWA.ps1": "4510bb723c317646152ae5b696fbb86de78cecd6f90c790b3dd545701c435d6e",
+    "eberos-local-server.cjs": "5ff743fd8ebac429be7b90733e2020176f77c8df3b1ec2aecaf315c312b1bea6",
+    "data/eberos-v1.8.27.js": "b7501350ab3e3b835cb8c0918e083075e55542e65e71e9d7106071e07f81bc94"
+  },
+  "buildInputs": {
+    "scripts/build-v1853-themenfiguren.mjs": "efe6fde80c78fd7ebc7699b66cb95daa98b4daeb49ae41df334639414cb162dd",
+    "scripts/test-standard.mjs": "269392b2c4b38d34d399d9ebd244d304e445b6d2c267ffa426acebbac906f6a3",
+    "scripts/test-ruestkammer.mjs": "3d55ea0d88cb2e213ee531e1fca80212049bab1ace296638323b4c1ae7b47773",
+    "../Eberos Layout Studio/data/templates/eberos-zwischenfurt-npc.ede-template/assets/counters/counter-luck-eberos-v2.png": "86c1e58e663f3fd732c9337b0b8f26df2c0851a75add6b25a144afc2a2f1a4e5",
+    "scripts/eberos-ruestkammer.css": "8185d2fdb8764d6476ccb887f0f7236e468dbb2e0b31bd26074f3d4956c01c37",
+    "scripts/eberos-ruestkammer-dialog.css": "9263ca2622dc78380bae26402be4674af007d799b059047914ed7570ee8f61dc",
+    "scripts/eberos-ruestkammer-art.svg": "f8984e60d670f151e7e5a54537f59ff9d9c9fb7d427f9b4fbfd7cc130f9a61ca",
+    "scripts/eberos-ruestkammer-model.js": "f9998d75c995268a483b63a8b82d6c57fa3c917228ee5b3ef41e2664fb6eb952",
+    "scripts/eberos-ruestkammer-ui.js": "b1cde79c4477f22db6da92eb3df611af945d0b5f91b44802935dfb161f25d571",
+    "scripts/eberos-ruestkammer.js": "6f61daab065d2b5e0434de1a55409ed49820f2a1d2ef7c8846bf377669ba0a3a"
   },
   "removedFiles": [
-    "data/eberos-bootstrap-v1.8.51.js",
-    "data/eberos-runtime-v1.8.51.js"
+    "data/eberos-bootstrap-v1.8.52.js",
+    "data/eberos-runtime-v1.8.52.js"
   ],
   "requiredTests": [
     "test-npc-card-typography",

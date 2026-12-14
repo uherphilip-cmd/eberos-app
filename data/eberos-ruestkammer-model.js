@@ -108,7 +108,10 @@
       ...s,id:text(s.id),name:text(s.name || 'Garnitur'),
       entries:s.entries.map(e => ({...e,slots:[...arr(e?.slots)]}))
     }));
-    return {...c, style:variant(c.style), form:variant(c.form), colors:c.colors===true, gems, sets, activeId:text(c.activeId)};
+    // v1.8.52 besaß eine separate Stilwahl. Alte Felder nur beim nächsten
+    // Speichern der Garderobe entfernen, nie beim Anzeigen eines Spielstands.
+    const {style, colors, ...preferences} = c;
+    return {...preferences, form:variant(c.form), gems, sets, activeId:text(c.activeId)};
   }
   function entries(owner) {
     const current = [], ornaments = [];
