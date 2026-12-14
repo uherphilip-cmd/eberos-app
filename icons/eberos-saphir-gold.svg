@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1254 1254" width="1254" height="1254" role="img" aria-labelledby="name description">
+  <title id="name">Eberos · Mondchronik in Saphirblau und Gold</title>
+  <desc id="description">Ein saphirblaues E mit Goldstern, umgeben von einem geneigten goldenen Oval. Oben rechts überlagert der kleine schwarze Mond den weißen. Unter der Initiale liegt ein offenes Buch mit vergoldetem Schnitt.</desc>
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="185" y1="190" x2="1090" y2="695" gradientTransform="rotate(34 627 456)">
+      <stop stop-color="#885115"/>
+      <stop offset=".09" stop-color="#C58D31"/>
+      <stop offset=".16" stop-color="#F6D380"/>
+      <stop offset=".198" stop-color="#FFF1B6"/>
+      <stop offset=".252" stop-color="#D9A542"/>
+      <stop offset=".33" stop-color="#9E6119"/>
+      <stop offset=".40" stop-color="#D69F3E"/>
+      <stop offset=".458" stop-color="#FFE9A0"/>
+      <stop offset=".512" stop-color="#E9BE60"/>
+      <stop offset=".585" stop-color="#B37620"/>
+      <stop offset=".668" stop-color="#D79B30"/>
+      <stop offset=".73" stop-color="#FFE79D"/>
+      <stop offset=".765" stop-color="#F9D783"/>
+      <stop offset=".834" stop-color="#C18A2B"/>
+      <stop offset=".899" stop-color="#985C17"/>
+      <stop offset=".962" stop-color="#DAA540"/>
+      <stop offset="1" stop-color="#FFE697"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#EFBE60"/>
+      <stop offset=".075" stop-color="#A86A1A"/>
+      <stop offset=".22" stop-color="#E6AD46"/>
+      <stop offset=".30" stop-color="#FFF1B4"/>
+      <stop offset=".38" stop-color="#F2C361"/>
+      <stop offset=".53" stop-color="#A56513"/>
+      <stop offset=".645" stop-color="#D69B35"/>
+      <stop offset=".732" stop-color="#FFE9A2"/>
+      <stop offset=".826" stop-color="#D59C35"/>
+      <stop offset=".952" stop-color="#9F5F16"/>
+      <stop offset="1" stop-color="#E6B34F"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" x2="1" y1="0" y2=".04">
+      <stop stop-color="#985614"/>
+      <stop offset=".24" stop-color="#D39B36"/>
+      <stop offset=".47" stop-color="#FFE8A2"/>
+      <stop offset=".56" stop-color="#FFF0AD"/>
+      <stop offset=".82" stop-color="#D4982D"/>
+      <stop offset="1" stop-color="#905111"/>
+    </linearGradient>
+    <radialGradient id="star" cx=".45" cy=".427" r=".56">
+      <stop stop-color="#FFF6C1"/>
+      <stop offset=".31" stop-color="#F5CD70"/>
+      <stop offset=".64" stop-color="#BC8121"/>
+      <stop offset=".87" stop-color="#E8B95B"/>
+      <stop offset="1" stop-color="#FFE7A0"/>
+    </radialGradient>
+    <linearGradient id="vellum" x1="0" x2="0.88" y1="0" y2="1">
+      <stop stop-color="#FFFAE9"/>
+      <stop offset=".55" stop-color="#F7ECD8"/>
+      <stop offset="1" stop-color="#FFF8E7"/>
+    </linearGradient>
+    <g id="pages">
+      <path fill="#113E83" d="M627 1037C534 826 260 919 141 664C99 745 134 824 186 869Q137 855 97 821C91 892 121 942 176 968Q139 965 94 943C109 1020 201 1041 155 1149C327 1108 561 1064 601 1166Q612 1182 627 1204Z"/>
+      <path fill="url(#edge)" d="M164 1037C268 1095 398 971 613 1072L596 1079C440 1022 355 1067 197 1090Q189 1057 164 1037Z"/>
+      <path fill="url(#vellum)" d="M627 1060C576 872 327 948 156 722C150 1017 441 806 613 1057C476 882 310 969 139 863C182 1082 420 876 602 1061C465 953 286 1023 139 972C206 1127 386 950 600 1070L627 1072Z"/>
+    </g>
+  </defs>
+<rect width="1254" height="1254" rx="234" fill="#fffbf1"/>
+<g transform="translate(627 627) scale(0.94) translate(-627 -641)">
+  <g id="buch">
+    <use xlink:href="#pages"/>
+    <use xlink:href="#pages" transform="translate(1254 0) scale(-1 1)"/>
+    <path fill="url(#spine)" d="M588 1074Q627 1052 666 1074L627 1219Z"/>
+  </g>
+  <path id="kopfserife" fill="#113E83" d="M383 237H683C754 237 788 216 823 187Q794 251 802 344C777 300 757 276 682 276H569V326H460V315Q460 266 383 250Z"/>
+  <ellipse id="umlaufbahn" cx="627" cy="456" rx="466" ry="322" transform="rotate(-34 627 456)" fill="none" stroke="url(#gold)" stroke-width="38"/>
+  <g id="initiale">
+    <path fill="#113E83" d="M460 324H569V447H696C764 447 787 439 803 378V547C788 490 770 485 691 485H569V692H661C756 692 808 646 870 586Q787 708 872 760C739 737 482 733 371 764C435 730 460 712 460 634Z"/>
+    <path fill="url(#star)" d="M803 376C815 439 823 448 878 463C823 478 815 487 803 550C791 487 783 478 731 463C783 448 791 439 803 376Z"/>
+  </g>
+  <g id="monde">
+    <circle cx="954" cy="189" r="96" fill="url(#vellum)" stroke="#113E83" stroke-width="19"/>
+    <circle cx="1019" cy="116" r="47" fill="#171719"/>
+  </g>
+</g>
+</svg>
